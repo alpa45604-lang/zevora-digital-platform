@@ -1,11 +1,11 @@
 # ZEVORA — Lisans, hak sahibi ve yayın kaydı
 
-Son katalog kontrolü: 26 Kasım 2026.
+Son katalog kontrolü: 29 Kasım 2026.
 
 ## Gerçek ilerleme
 
-- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 5 / 200
-- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 5
+- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 7 / 200
+- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 7
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
 - Bu beş kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
 
@@ -189,3 +189,48 @@ Açık lisanslı ham röportaj görüntüleri yayımlanmış olsa da kaynaklar b
 - Canlı Worker adresi bu çalışmada web erişim aracıyla okunamadı; tarayıcı denetimi de sağlayıcı bakiyesi yetersizliği nedeniyle başlatılamadı. Bu, sitenin kesin olarak kapalı olduğu anlamına gelmez. Cloudflare dağıtım durumu ve gerçek canlı katalog görünümü doğrulanamadı.
 - Mevcut doğrulanmış toplam **5 / 200**: **4 belgesel + 1 kurmaca film**. Özgün dil dağılımı: **3 İngilizce, 1 Ho, 1 Hollandaca**. Türkçe orijinal **0**, Türkçe dublaj **0**. ZEVORA depolamasında barındırılan ve uçtan uca oynatma testi tamamlanan kayıt **0 / 5**.
 - Cloudflare R2/Stream hesabı ve yükleme yetkisi bu çalışmada mevcut değildi. Video dosyaları ZEVORA'ya yüklenmedi; harici dosyalar ZEVORA oynatıcısında çalışıyormuş gibi gösterilmedi.
+
+
+## 29 Kasım 2026 araştırma sonucu
+
+- Mevcut katalogdaki beş kayıt ve iki yeni aday başlık/kimlik üzerinden karşılaştırıldı; mükerrer bulunmadı. Lisans ve tam medya dosyası kaydı birlikte doğrulanan **2 yeni uzun belgesel** eklendi.
+- Yeni toplam: **7 / 200** — **6 belgesel + 1 kurmaca uzun metrajlı film**.
+- Özgün dil dağılımı: **3 İngilizce, 1 Ho, 1 Hollandaca, 1 İspanyolca, 1 Arapça**. Türkçe orijinal **0**, Türkçe dublaj **0**.
+- Yeni kayıtların ikisi de 40 dakikanın üzerinde ve tam belgesel programı/filmidir; kısa film, fragman, bölüm veya çözünürlük varyantı değildir.
+- ZEVORA'da barındırılan ve uçtan uca oynatma testi tamamlanan kayıt hâlâ **0 / 7**. Her iki yeni kayıtta da oynatma doğrulaması false, ZEVORA barındırma durumu false olarak bırakıldı.
+
+### 6. La Rebelión de los Estudiantes
+
+- **Yıl / süre:** 2014 · 67 dakika 14 saniye.
+- **Tür:** Uzun belgesel · tarih · toplum · eğitim · öğrenci hareketleri.
+- **Türkçe açıklama:** Kolombiya'daki Universidad del Valle öğrenci hareketinin tarihini, 1971'de öğrenci Édgar Mejía Vargas'ın ölümüne uzanan olayları ve 1970'lerin aktivistlerinin tanıklıklarını kullanarak yeniden kurar.
+- **Özgün dil / dublaj:** İspanyolca; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi / atıf:** Indira Gironza.
+- **Lisans:** CC BY 3.0; Wikimedia Commons dosya kaydı lisansı ve atıfı gösteriyor. Commons lisans incelemesi 7 Kasım 2015'te kaynakta bu lisansın bulunduğunu doğrulamış.
+- **Lisans metni:** https://creativecommons.org/licenses/by/3.0/
+- **Lisans ve dosya kanıtı:** https://commons.wikimedia.org/wiki/File:La_Rebeli%C3%B3n_de_los_Estudiantes.webm
+- **Poster kaynağı:** Aynı Commons video dosyasından üretilmiş 960 px video karesi: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/La_Rebeli%C3%B3n_de_los_Estudiantes.webm/960px--La_Rebeli%C3%B3n_de_los_Estudiantes.webm.jpg. Ayrı bir resmî poster olduğu iddia edilmez.
+- **Doğrudan medya dosyası:** https://upload.wikimedia.org/wikipedia/commons/9/95/La_Rebeli%C3%B3n_de_los_Estudiantes.webm
+- **Dosya biçimi:** WebM / VP9-Vorbis; yaklaşık 745 MB.
+- **Kaynak URL'si:** Wikimedia Commons dosya ve lisans kaydı. ZEVORA arayüzüne YouTube bağlantısı/oynatıcısı eklenmedi.
+- **ZEVORA oynatma durumu:** Doğrudan kaynak dosya mevcut; R2/Stream'e aktarılmadı ve gerçek cihaz testi yapılmadı. İzlenebilir değil.
+
+### 7. Assad Rostom Documentary
+
+- **Özgün başlık:** الإفهام والإكرام في سيرة المؤرخ أسد رستم الهمام.
+- **Yıl / süre:** 2022 · 175 dakika 55 saniye.
+- **Tür:** Uzun belgesel programı / söyleşi · biyografi · tarih · kültür.
+- **Türkçe açıklama:** Tarihçi Asad Rustum'un yaşamını ve tarihçilik çalışmalarını, kızı Lamya Rustum-Shihada'nın tanıklığı ve Bassem Fleifel'in söyleşisi üzerinden ele alan uzun Arapça belgesel-söyleşi.
+- **Özgün dil / dublaj:** Arapça; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi / atıf:** Commons kaydında yazar/üretici olarak Wikimedians of the Levant ve Wikimedia Tunisie listelenmiş; CC BY 4.0 lisans beyanı yükleyici SanBonne tarafından telif hakkı sahibi sıfatıyla yapılmış ve dosya kendi çalışması olarak işaretlenmiş.
+- **Lisans:** CC BY 4.0; ticari paylaşım ve uyarlamaya izin verir, uygun atıf ve lisans bağlantısı gerekir.
+- **Lisans metni:** https://creativecommons.org/licenses/by/4.0/
+- **Lisans, yazar ve süre kanıtı:** https://commons.wikimedia.org/wiki/File:Assad_Rostom_Documentary.webm
+- **Poster kaynağı:** Aynı Commons video dosyasından üretilmiş video karesi: https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Assad_Rostom_Documentary.webm/960px-Assad_Rostom_Documentary.webm.jpg. Ayrı poster dosyası değildir.
+- **Doğrudan medya dosyası:** https://upload.wikimedia.org/wikipedia/commons/9/94/Assad_Rostom_Documentary.webm
+- **Dosya biçimi:** WebM / VP9-Vorbis; yaklaşık 2.26 GB.
+- **Kaynak URL'si:** Wikimedia Commons dosya ve lisans kaydı.
+- **ZEVORA oynatma durumu:** Dosya ZEVORA depolamasına aktarılmadı; gerçek cihaz testi yapılmadı. İzlenebilir değil.
+
+- **Dağıtım kontrolü:** `wrangler.jsonc` yalnızca `./public` statik varlık dizinini tanımlıyor; R2 veya Stream binding'i yok. Canlı Worker URL'si bu çalışmada web erişim aracından okunamadı; TinyFish tarayıcı denetimi de sağlayıcı bakiyesi 0 USD olduğu için başlatılamadı. Bu nedenle Cloudflare dağıtımı ve canlı katalog görünümü doğrulanamadı.
+- **Eksik altyapı:** R2 bucket veya Cloudflare Stream hesabı ve yükleme yetkisi; dosya aktarımı; HLS/MP4 paketleme; mobil/masaüstü uçtan uca oynatma testi.
