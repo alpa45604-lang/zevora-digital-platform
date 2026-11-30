@@ -54,6 +54,16 @@ async function api(req,env,url){
   const id=abortRoute[1];if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz yükleme kimliği."},400);const stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({deleted:true});
   const session=await stored.json();await env.MEDIA.resumeMultipartUpload(session.key,session.uploadId).abort();await env.MEDIA.delete("uploads/"+id+".json");return json({deleted:true})
  }
+ if(url.pathname.startsWith("/api/admin/media/")&&req.method==="PUT"){
+  const id=url.pathname.split("/").pop();if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz içerik kimliği."},400);
+  const obj=await env.MEDIA.get("meta/"+id+".json");if(!obj)return json({error:"İçerik bulunamadı."},404);
+  let patch;try{patch=await req.json()}catch{return json({error:"Düzenleme verisi okunamadı."},400)}
+  const item=await obj.json();
+  if(patch.title!==undefined){const value=String(patch.title).trim();if(!value)return json({error:"Başlık boş olamaz."},400);item.title=value.slice(0,120)}
+  if(patch.synopsis!==undefined)item.synopsis=String(patch.synopsis).slice(0,2000);
+  item.updatedAt=new Date().toISOString();await env.MEDIA.put("meta/"+id+".json",JSON.stringify(item),{httpMetadata:{contentType:"application/json; charset=utf-8"}});
+  return json({item})
+ }
  if(url.pathname.startsWith("/api/admin/media/")&&req.method==="DELETE"){const id=url.pathname.split("/").pop();if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz içerik kimliği."},400);const obj=await env.MEDIA.get("meta/"+id+".json");if(!obj)return json({error:"İçerik bulunamadı."},404);const item=await obj.json();await Promise.all([env.MEDIA.delete(item.mediaUrl.replace("/media/","media/")),env.MEDIA.delete("meta/"+id+".json")]);return json({deleted:true})}
  return json({error:"Uç nokta bulunamadı."},404)
 }
@@ -61,4 +71,4 @@ async function stream(req,env,id){if(!env.MEDIA)return new Response("Storage una
  if(range){const m=/^bytes=(\d+)-(\d*)$/.exec(range);if(!m)return new Response("Invalid range",{status:416});const start=Number(m[1]),end=m[2]?Number(m[2]):item.size-1;if(start>=item.size||end<start)return new Response("Range not satisfiable",{status:416,headers:{"content-range":"bytes */"+item.size}});obj=await env.MEDIA.get(key,{range:{offset:start,length:Math.min(end,item.size-1)-start+1}});headers={"content-type":item.mimeType,"accept-ranges":"bytes","content-range":"bytes "+start+"-"+Math.min(end,item.size-1)+"/"+item.size,"content-length":String(Math.min(end,item.size-1)-start+1),"cache-control":"public, max-age=31536000, immutable"};return new Response(req.method==="HEAD"?null:obj.body,{status:206,headers})}
  obj=await env.MEDIA.get(key);if(!obj)return new Response("Not found",{status:404});headers={"content-type":item.mimeType,"content-length":String(obj.size),"accept-ranges":"bytes","cache-control":"public, max-age=31536000, immutable","x-content-type-options":"nosniff"};return new Response(req.method==="HEAD"?null:obj.body,{headers})
 }
-export default{async fetch(req,env){const url=new URL(req.url);if(url.pathname.startsWith("/api/")){const out=await api(req,env,url);if(out)return out}if(url.pathname.startsWith("/media/")){if(!["GET","HEAD"].includes(req.method))return new Response("Method not allowed",{status:405});return stream(req,env,url.pathname.split("/").pop())}if(url.pathname==="/admin.html")return new Response("Not found",{status:404});if(url.pathname==="/admin"||url.pathname==="/admin/")return env.ASSETS.fetch(new Request(new URL("/admin.html",req.url),req));return env.ASSETS.fetch(req)}};
+export default{async fetch(req,env){const url=new URL(req.url);if(url.pathname.startsWith("/api/")){const out=await api(req,env,url);if(out)return out}if(url.pathname.startsWith("/media/")){if(!["GET","HEAD"].includes(req.method))return new Response("Method not allowed",{status:405});return stream(req,env,url.pathname.split("/").pop())}if(url.pathname==="/admin.html")return new Response("Not found",{status:404});if(url.pathname==="/admin"||url.pathname==="/admin/"){const auth=await adminAuth(req,env);if(auth.response)return auth.response;return env.ASSETS.fetch(new Request(new URL("/admin.html",req.url),req));}return env.ASSETS.fetch(req)}};
