@@ -32,7 +32,7 @@ Worker ayrıca Cloudflare Access JWT imzasını, issuer, audience, süre ve `ADM
 - Workflow bucket'ı oluşturmaya çalışır; token'da R2 izinleri yoksa Cloudflare Dashboard → R2 → Create bucket ile `zevora-media` adında oluşturun.
 - Yüklenen dosyalar R2'de, metadata kayıtları `meta/` altında tutulur.
 - Video akışı `/media/{id}` üzerinden Range isteklerini destekler; böylece mobil tarayıcıda ileri/geri sarma çalışabilir.
-- Şu an doğrudan yükleme üst sınırı 90 MB'dır. Daha büyük filmler için R2 S3 multipart / presigned upload akışı eklenmelidir.
+- Yükleme akışı R2 multipart kullanır: 10 MB parçalar halinde, tek dosyada 80 GB'a kadar yükleme desteklenir. Büyük dosyalarda telefonun bağlantısının kesilmemesi için stabil Wi‑Fi önerilir.
 - Video dosyası herkese açık katalogda yayınlanır. Özel yönetim paneli ve yükleme/silme API'si Access ile korunur.
 
 ## Telefonundan yükleme
