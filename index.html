@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08090d"><meta name="description" content="ZEVORA — filmler, diziler ve belgeseller için yeni nesil dijital sinema platformu.">
+<meta name="theme-color" content="#090a0e"><meta name="color-scheme" content="dark"><meta property="og:title" content="ZEVORA — Bağımsız Sinema"><meta property="og:description" content="Bağımsız filmleri, belgeselleri ve hikâyeleri keşfet."><meta name="description" content="ZEVORA — filmler, diziler ve belgeseller için yeni nesil dijital sinema platformu.">
 <title>ZEVORA | Dijital Sinema</title>
 <style>
 :root{color-scheme:dark;--bg:#08090d;--panel:#11141c;--muted:#9aa3b2;--accent:#d8ff63;--line:#ffffff18}
@@ -10,24 +10,55 @@
 main{max-width:1440px;margin:auto;padding:0 clamp(16px,5vw,72px)}.intro{padding:64px 0 32px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.24em;font-weight:700}.intro h1{font-size:clamp(32px,6vw,64px);line-height:1.02;max-width:760px;margin:16px 0}.intro p{color:var(--muted);max-width:650px;line-height:1.7;font-size:14px}.searchbar{display:flex;gap:10px;margin:28px 0 22px;max-width:650px}.searchbar input{flex:1;min-width:0;background:#141822;border:1px solid var(--line);border-radius:10px;padding:15px;color:white;font-size:14px;outline:none}.searchbar input:focus{border-color:var(--accent)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.filters button{background:#141822;color:#cbd0d9;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:12px;cursor:pointer}.filters button.active{background:var(--accent);color:#111;border-color:var(--accent);font-weight:800}.sectionhead{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px;margin-top:12px}.sectionhead h2{font-size:15px;letter-spacing:.14em}.count{font-size:11px;color:var(--muted)}.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px;margin:18px 0 70px}.film-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s}.film-card:hover{transform:translateY(-3px);border-color:#d8ff6380}.film-card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#1b202a}.film-card .film-info{padding:12px}.film-card strong{display:block;font-size:13px;line-height:1.4}.film-card small{display:block;color:var(--muted);font-size:10px;margin-top:7px;line-height:1.5}.film-card .license{color:var(--accent)}.empty{border:1px solid var(--line);background:linear-gradient(135deg,#141923,#0d1017);border-radius:16px;padding:42px 24px;text-align:center;margin:14px 0 80px}.empty .symbol{font-size:34px;color:var(--accent)}.empty h3{font-size:18px;margin:14px 0 8px}.empty p{font-size:13px;line-height:1.7;color:var(--muted);max-width:540px;margin:auto}.footer{border-top:1px solid var(--line);padding:24px clamp(16px,5vw,72px);color:#747e8e;font-size:11px;text-align:center}
 .player{display:none;position:fixed;inset:0;background:#000;z-index:20;align-items:center;justify-content:center}.player.open{display:flex}.player video{width:100%;height:100%;object-fit:contain;background:#000}.playerbar{position:absolute;top:14px;right:14px;display:flex;gap:8px;align-items:center}.playerbar button,.playerbar select{background:#171b22ed;color:#fff;border:1px solid #ffffff35;border-radius:9px;padding:11px 13px;font-size:14px}.playerbar button{cursor:pointer}.playerbar select{max-width:130px}.playererror{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92%,760px);max-height:84vh;overflow:auto;padding:26px;background:#0d1119;border:1px solid #ffffff2b;border-radius:18px;text-align:left;color:#d2d6df;line-height:1.65;display:none;box-shadow:0 24px 80px #000b}.playererror.show{display:block}.playererror h3{font-size:22px;margin:0 0 8px;color:#fff}.playererror p{font-size:13px;color:#b7c0ce;margin:8px 0}.pending-meta{font-size:12px;color:#a5afbf;margin:10px 0}.pending-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.pending-links a{display:inline-block;padding:10px 13px;border:1px solid #ffffff30;border-radius:9px;color:var(--accent);font-size:12px;text-decoration:none}.pending-links a:hover{background:#d8ff6315}.card-status{color:#ffda83!important}
 @media(max-width:600px){header{height:60px}.tag{display:none}.intro{padding:42px 0 24px}.intro h1{font-size:38px}.empty{padding:32px 18px}.playerbar{top:auto;bottom:16px;right:10px}.playerbar button,.playerbar select{padding:12px}.sectionhead{align-items:flex-end}}
+
+/* ZEVORA CINEMA EXPERIENCE */
+:root{--bg:#090a0e;--panel:#11131a;--muted:#9b9eaa;--accent:#d9fa70;--line:#ffffff16;--serif:Georgia,'Times New Roman',serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:radial-gradient(ellipse at 78% 4%,#22251a55 0,transparent 34%),var(--bg);letter-spacing:.005em}
+header{height:78px;background:#090a0eeF;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+.brand{font-size:23px;letter-spacing:.24em;text-decoration:none}.brand-mark{color:var(--accent);font-size:17px;vertical-align:top;margin-left:5px}
+.top-nav{display:flex;align-items:center;gap:30px}.top-nav a,.saved-toggle{color:#c7c8ce;text-decoration:none;font-size:12px;letter-spacing:.06em;background:none;border:0;cursor:pointer}.top-nav a:hover,.saved-toggle:hover{color:var(--accent)}.saved-toggle b{color:var(--accent);font-size:10px;margin-left:4px}
+.tag{font-size:9px;color:#858895;letter-spacing:.18em}
+main{max-width:1480px}.intro{padding:90px 0 38px;position:relative}.intro:after{content:'Z';position:absolute;right:2%;top:30px;font:italic 340px/1 var(--serif);color:#ffffff05;pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.22em}.eyebrow-line{width:26px;height:1px;background:var(--accent)}
+.intro h1{font:normal clamp(54px,8vw,104px)/.98 var(--serif);letter-spacing:-.055em;max-width:900px;margin:24px 0 22px}.intro h1 em{color:var(--accent);font-weight:400}
+.intro p{font-size:14px;max-width:520px;color:#aeb0b9;line-height:1.85}
+.searchbar{position:relative;max-width:590px;margin:34px 0 18px}.searchbar input{background:#11131a;border:1px solid #ffffff20;border-radius:4px;padding:17px 56px 17px 45px;font-size:13px}.searchbar input:focus{border-color:#d9fa7080;box-shadow:0 0 0 3px #d9fa7010}.search-icon{position:absolute;left:16px;top:7px;font-size:28px;color:#9297a2;z-index:1}.searchbar kbd{position:absolute;right:14px;top:15px;color:#777e89;font-size:10px;border:1px solid #ffffff20;border-radius:3px;padding:3px 6px}
+.filters{gap:7px;margin-bottom:22px}.filters button{border-radius:3px;background:#11131a;padding:9px 15px;font-size:11px}.filters button.active{background:var(--accent);color:#10120b}
+.intro-note{display:flex;align-items:center;gap:9px;color:#858b96;font-size:10px;letter-spacing:.08em;margin:24px 0 0}.intro-note span{color:var(--accent)}
+.catalog-section{padding-bottom:50px}.sectionhead{border-top:1px solid #ffffff20;padding-top:27px;margin-top:8px;align-items:end}.sectionhead h2{font:normal 42px/1.1 var(--serif);letter-spacing:-.04em;margin:9px 0 0}.section-dot{color:var(--accent)}.count{font-size:10px}
+.catalog-tools{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}.catalog-label,.sort-label{font-size:9px;letter-spacing:.15em;color:#898e9a}.sort-label{display:flex;align-items:center;gap:9px}.sort-label select{background:#11131a;color:#d9dbe0;border:1px solid #ffffff20;padding:8px 28px 8px 10px;border-radius:3px;font-size:10px}
+.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:23px 16px;margin:12px 0 80px}
+.film-card{position:relative;background:transparent;border:0;border-radius:3px;overflow:hidden;transition:transform .25s}.film-card:hover{transform:translateY(-5px);border:0}.film-card img{aspect-ratio:2/2.85;filter:saturate(.82);transition:filter .3s,transform .5s}.film-card:hover img{filter:saturate(1.08);transform:scale(1.025)}
+.film-info{padding:13px 2px 5px!important}.film-card strong{font-size:14px;font-weight:600;letter-spacing:.005em}.film-card small{font-size:10px;color:#8d929e}.film-card .license{color:#c3df78;font-size:9px}.film-card .card-status{font-size:9px;color:#e2c47d!important}
+.card-actions{display:flex;gap:7px;margin-top:12px}.card-actions button{background:transparent;border:1px solid #ffffff24;color:#c9cbd1;padding:8px 10px;font-size:9px;letter-spacing:.08em;cursor:pointer;border-radius:2px}.card-actions button:hover{border-color:var(--accent);color:var(--accent)}.card-actions .card-fav{margin-left:auto;font-size:15px;padding:3px 9px}.card-fav.is-saved{color:var(--accent);border-color:#d9fa7060}
+.film-card:focus-visible button,.film-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.empty{background:linear-gradient(135deg,#171a20,#0d0f14);border-radius:4px}.empty .symbol{color:var(--accent)}
+.footer{padding:44px clamp(18px,5vw,72px) 22px;background:#07080b;text-align:left}.footer-brand{font-size:20px;font-weight:900;letter-spacing:.23em;color:#f4f4f1}.footer-brand span{color:var(--accent);margin-left:5px}.footer p{color:#888d98;font:italic 16px var(--serif);margin:10px 0 35px}.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid #ffffff17;padding-top:17px;color:#666c78;font-size:9px;letter-spacing:.1em}
+.detail-modal[hidden]{display:none}.detail-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px}.detail-backdrop{position:absolute;inset:0;background:#030407df;backdrop-filter:blur(10px)}.detail-sheet{position:relative;display:grid;grid-template-columns:minmax(190px,34%) 1fr;gap:30px;width:min(850px,96vw);max-height:88vh;overflow:auto;background:#11141b;border:1px solid #ffffff20;padding:28px;border-radius:5px;box-shadow:0 30px 100px #000b}.detail-close{position:absolute;right:14px;top:10px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;z-index:2}.detail-art img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#20232b}.detail-copy{padding:18px 12px 10px 0}.detail-copy h2{font:normal clamp(28px,4vw,44px)/1.05 var(--serif);margin:16px 0}.detail-meta{font-size:11px;color:#a2a7b1;line-height:1.7}.detail-copy>p{font-size:13px;line-height:1.8;color:#c0c3cb;margin:20px 0}.detail-tags{display:flex;flex-wrap:wrap;gap:6px}.detail-tags span{font-size:9px;border:1px solid #ffffff25;padding:6px 8px;color:#bfc4cc}.detail-status{font-size:10px;line-height:1.7;color:#e5ca80;border-left:2px solid #e5ca80;padding-left:10px;margin:20px 0}.detail-links{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.detail-links a{color:var(--accent);font-size:10px;text-decoration:none;border-bottom:1px solid #d9fa7060;padding-bottom:3px}.detail-save{background:var(--accent);border:0;padding:12px 16px;font-weight:700;font-size:10px;cursor:pointer;margin-top:10px}
+@media(max-width:700px){header{height:64px}.top-nav{gap:14px}.top-nav a{display:none}.tag{display:none}.intro{padding:60px 0 28px}.intro h1{font-size:58px}.intro:after{font-size:200px;top:20px}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.sectionhead h2{font-size:36px}.sectionhead{gap:10px}.count{max-width:145px;text-align:right;line-height:1.6}.detail-sheet{grid-template-columns:100px 1fr;gap:16px;padding:20px 15px}.detail-copy{padding:12px 0}.detail-copy h2{font-size:26px}.detail-art img{position:sticky;top:0}.footer-bottom{gap:12px;flex-direction:column}.catalog-tools{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
-<header><div class="brand">ZEVORA</div><div class="tag">SİNEMANIN YENİ ADRESİ</div></header>
+<header><a class="brand" href="#" aria-label="ZEVORA ana sayfa">ZEVORA<span class="brand-mark">✳</span></a><nav class="top-nav" aria-label="Ana menü"><a href="#discover">Keşfet</a><a href="#catalogGrid">Katalog</a><button id="savedToggle" class="saved-toggle" type="button">♡ <span>Listem</span> <b id="savedCount">0</b></button></nav><div class="tag">INDEPENDENT CINEMA · EST. 2026</div></header>
 <main>
-<section class="intro">
-<div class="eyebrow">FİLM · DİZİ · BELGESEL</div>
-<h1>Hikâyeler burada<br>hayat bulur.</h1>
-<p>ZEVORA'nın film ve dizi arşivi hazırlanıyor. Kataloğa yalnızca yayınlama ve yeniden dağıtım izni doğrulanmış yapımlar eklenir. İçerik, ZEVORA depolamasına aktarılıp kendi oynatıcısında test edilmeden izlenebilir sayılmaz.</p>
-<div class="searchbar"><input id="search" type="search" placeholder="Film, dizi veya belgesel ara..." aria-label="Katalogda ara"></div>
+<section class="intro" id="discover">
+<div class="eyebrow"><span class="eyebrow-line"></span> BAĞIMSIZ HİKÂYELERİN EVİ</div>
+<h1>Her hikâyenin<br><em>bir yeri var.</em></h1>
+<p>Bağımsız sinemanın saklı kalmış hikâyelerini keşfet. Her yapımın hak, kaynak ve yayın durumu şeffafça gösterilir; doğrulanmamış hiçbir içerik izlenebilir gibi sunulmaz.</p>
+<div class="searchbar"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Bir hikâye, tür veya dil ara..." aria-label="Katalogda ara"><kbd>⌘ K</kbd></div>
 <div class="filters" id="filters"><button class="active" data-kind="all">Tümü</button><button data-kind="film">Filmler</button><button data-kind="series">Diziler</button><button data-kind="documentary">Belgeseller</button></div>
+<div class="intro-note"><span>✦</span> Her eser için lisans ve kaynak şeffaflığı</div>
 </section>
-<section>
-<div class="sectionhead"><h2>KEŞFET</h2><span class="count" id="count">7/200 lisansı doğrulanmış uzun yapım · 0 oynatma testi tamam</span></div>
-<div class="catalog-grid" id="catalogGrid"></div><div class="empty" id="empty"><div class="symbol">✦</div><h3>Katalog hazırlanıyor</h3><p>Henüz bu kategoriye uygun doğrulanmış yapım bulunmuyor. Hakları belirsiz içerikleri ekleyip seni yanıltmayacağız.</p></div>
+<section class="catalog-section">
+<div class="sectionhead"><div><div class="eyebrow">SEÇKİMİZ</div><h2>Keşfet<span class="section-dot">.</span></h2></div><span class="count" id="count">7 lisansı doğrulanmış yapım · 0 oynatma testi tamam</span></div>
+<div class="catalog-tools"><div class="catalog-label">KATALOĞU KEŞFET</div><label class="sort-label" for="sortSelect">Sırala <select id="sortSelect"><option value="featured">Öne çıkanlar</option><option value="newest">En yeni</option><option value="oldest">En eski</option><option value="az">A–Z</option></select></label></div>
+<div class="catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="empty" id="empty"><div class="symbol">✦</div><h3>Katalog hazırlanıyor</h3><p>Henüz bu kategoriye uygun doğrulanmış yapım bulunmuyor. Hakları belirsiz içerikleri ekleyip seni yanıltmayacağız.</p></div>
 </section>
 </main>
-<footer class="footer">ZEVORA · Bağımsız dijital sinema platformu</footer>
+<footer class="footer"><div class="footer-brand">ZEVORA<span>✳</span></div><p>Bağımsız hikâyeler. Şeffaf kaynaklar. Özgür keşif.</p><div class="footer-bottom"><span>© 2026 ZEVORA CINEMA</span><span>Bir tutku projesi · Bağımsız sinemaya saygıyla</span></div></footer>
+<div class="detail-modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden><div class="detail-backdrop" data-close-detail></div><article class="detail-sheet"><button class="detail-close" id="detailClose" aria-label="Detayı kapat">×</button><div class="detail-art"><img id="detailPoster" alt=""></div><div class="detail-copy"><div class="eyebrow" id="detailEyebrow">ZEVORA SEÇKİSİ</div><h2 id="detailTitle"></h2><div class="detail-meta" id="detailMeta"></div><p id="detailSynopsis"></p><div class="detail-tags" id="detailTags"></div><div class="detail-status" id="detailStatus"></div><div class="detail-links" id="detailLinks"></div><button class="detail-save" id="detailSave">♡ Listeme ekle</button></div></article></div>
 <div class="player" id="player" aria-label="ZEVORA video oynatıcı">
 <video id="video" controls playsinline preload="metadata"></video>
 <div class="playerbar"><select id="quality" aria-label="Görüntü kalitesi" hidden></select><button id="full" aria-label="Tam ekran">⛶ Tam ekran</button><button id="close" aria-label="Oynatıcıyı kapat">✕</button></div>
@@ -190,26 +221,52 @@ const catalog = [
 const search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count');
 let activeKind='all';
 const grid=document.getElementById('catalogGrid');
+let showSavedOnly=false;
+let savedIds=new Set();
+try{savedIds=new Set(JSON.parse(localStorage.getItem('zevora-watchlist')||'[]'))}catch(_){}
+function persistSaved(){try{localStorage.setItem('zevora-watchlist',JSON.stringify([...savedIds]))}catch(_){}document.getElementById('savedCount').textContent=savedIds.size}
+function toggleSaved(id){if(savedIds.has(id))savedIds.delete(id);else savedIds.add(id);persistSaved();render()}
+function openDetails(item){
+ const modal=document.getElementById('detailModal');modal.hidden=false;document.body.style.overflow='hidden';
+ document.getElementById('detailPoster').src=item.poster;document.getElementById('detailPoster').alt=item.title;
+ document.getElementById('detailTitle').textContent=item.title;
+ document.getElementById('detailMeta').textContent=[item.year,item.runtime,item.language,item.license].filter(Boolean).join(' · ');
+ document.getElementById('detailSynopsis').textContent=item.synopsis||'Bu yapım için açıklama henüz eklenmedi.';
+ document.getElementById('detailTags').innerHTML='';(item.genres||[]).forEach(tag=>{const el=document.createElement('span');el.textContent=tag;document.getElementById('detailTags').append(el)});
+ document.getElementById('detailStatus').textContent=item.playbackVerified&&item.hostedByZevora?'ZEVORA üzerinde yayın ve oynatma testi tamamlandı.':(item.playbackStatus||'Yayın testi bekliyor.');
+ const links=document.getElementById('detailLinks');links.innerHTML='';
+ [[ 'Lisans kanıtı',item.rightsUrl ],['Hak sahibi',item.sourceUrl],['Lisans metni',item.licenseUrl]].forEach(([label,url])=>{if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a)}});
+ const save=document.getElementById('detailSave');save.textContent=savedIds.has(item.id)?'♥ Listemden çıkar':'♡ Listeme ekle';save.onclick=()=>{toggleSaved(item.id);save.textContent=savedIds.has(item.id)?'♥ Listemden çıkar':'♡ Listeme ekle'};
+ modal.dataset.itemId=item.id;document.getElementById('detailClose').focus();
+}
+function closeDetails(){document.getElementById('detailModal').hidden=true;document.body.style.overflow=''}
 function render(){
  const term=search.value.trim().toLocaleLowerCase('tr');
- const rows=catalog.filter(x=>(activeKind==='all'||x.kind===activeKind)&&(!term||(x.title+' '+(x.year||'')+' '+(x.genres||[]).join(' ')+' '+(x.synopsis||'')+' '+(x.language||'')+' '+(x.subtitles||'')).toLocaleLowerCase('tr').includes(term)));
+ let rows=catalog.filter(x=>(activeKind==='all'||x.kind===activeKind)&&(!showSavedOnly||savedIds.has(x.id))&&(!term||(x.title+' '+(x.year||'')+' '+(x.genres||[]).join(' ')+' '+(x.synopsis||'')+' '+(x.language||'')+' '+(x.subtitles||'')).toLocaleLowerCase('tr').includes(term)));
  const rightsCount=catalog.filter(x=>x.countsTowardTarget&&x.rightsVerified&&x.runtimeMinutes>=40).length;
  const playbackCount=catalog.filter(x=>x.countsTowardTarget&&x.playbackVerified&&x.runtimeMinutes>=40).length;
- count.textContent=rightsCount+'/200 lisansı doğrulanmış uzun yapım · '+playbackCount+' oynatma testi tamam';
+ count.textContent=rightsCount+' lisansı doğrulanmış yapım · '+playbackCount+' oynatma testi tamam';
+ const sort=document.getElementById('sortSelect')?.value||'featured';
+ if(sort==='newest')rows.sort((a,b)=>(b.year||0)-(a.year||0));if(sort==='oldest')rows.sort((a,b)=>(a.year||0)-(b.year||0));if(sort==='az')rows.sort((a,b)=>a.title.localeCompare(b.title,'tr'));
  grid.innerHTML='';
  rows.forEach(item=>{
-  const card=document.createElement('article');card.className='film-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',item.title+' ayrıntılarını aç');
-  const img=document.createElement('img');img.src=item.poster;img.alt=item.title+' afişi';img.loading='lazy';img.onerror=()=>{img.style.display='none'};
+  const card=document.createElement('article');card.className='film-card';
+  const img=document.createElement('img');img.src=item.poster;img.alt=item.title+' film görseli';img.loading='lazy';img.decoding='async';img.onerror=()=>{img.style.display='none'};
   const info=document.createElement('div');info.className='film-info';
   const title=document.createElement('strong');title.textContent=item.title;
   const meta=document.createElement('small');meta.textContent=item.year+' · '+item.runtime+' · '+item.language;
   const lic=document.createElement('small');lic.className='license';lic.textContent=item.license;
-  const status=document.createElement('small');status.className='card-status';status.textContent=item.playbackVerified?'Oynatma testi tamamlandı':'Lisans doğrulandı · Oynatma testi bekliyor';
-  info.append(title,meta,lic,status);card.append(img,info);
-  card.addEventListener('click',()=>playTitle(item));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playTitle(item)}});
-  grid.append(card);
+  const status=document.createElement('small');status.className='card-status';status.textContent=item.playbackVerified&&item.hostedByZevora?'ZEVORA · Oynatma doğrulandı':'Lisans doğrulandı · Yayın testi bekliyor';
+  const actions=document.createElement('div');actions.className='card-actions';
+  const detail=document.createElement('button');detail.type='button';detail.textContent='DETAYLAR';detail.addEventListener('click',()=>openDetails(item));
+  const watch=document.createElement('button');watch.type='button';watch.textContent='İNCELE';watch.addEventListener('click',()=>playTitle(item));
+  const fav=document.createElement('button');fav.type='button';fav.className='card-fav'+(savedIds.has(item.id)?' is-saved':'');fav.textContent=savedIds.has(item.id)?'♥':'♡';fav.setAttribute('aria-label',savedIds.has(item.id)?'Listemden çıkar':'Listeme ekle');fav.addEventListener('click',()=>toggleSaved(item.id));
+  actions.append(detail,watch,fav);info.append(title,meta,lic,status,actions);card.append(img,info);grid.append(card);
  });
  empty.style.display=rows.length?'none':'block';
+ empty.querySelector('h3').textContent=showSavedOnly?'Listende henüz yapım yok':'Aradığın hikâye bulunamadı';
+ empty.querySelector('p').textContent=showSavedOnly?'Keşfettiğin yapımlardaki kalp simgesine dokunarak kişisel listeni oluştur.':'Farklı bir başlık, tür veya dil deneyebilirsin. Hakları belirsiz içerikleri kataloğa eklemiyoruz.';
+ persistSaved();
 }
 const player=document.getElementById('player'),video=document.getElementById('video'),quality=document.getElementById('quality'),playererror=document.getElementById('playererror');
 let activeHls=null;
@@ -269,8 +326,12 @@ video.addEventListener('error',()=>{if(player.classList.contains('open')&&video.
 function closePlayer(){video.pause();stopActiveHls();video.removeAttribute('src');video.innerHTML='';video.style.display='';video.load();playererror.innerHTML='';playererror.classList.remove('show');player.classList.remove('open')}
 
 document.getElementById('close').addEventListener('click',closePlayer);
+document.getElementById('savedToggle').addEventListener('click',()=>{showSavedOnly=!showSavedOnly;document.getElementById('savedToggle').classList.toggle('active',showSavedOnly);document.getElementById('savedToggle').querySelector('span').textContent=showSavedOnly?'Tüm katalog':'Listem';render()});
+document.getElementById('sortSelect').addEventListener('change',render);
+document.getElementById('detailClose').addEventListener('click',closeDetails);
+document.querySelector('[data-close-detail]').addEventListener('click',closeDetails);
 document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement){(player.requestFullscreen||player.webkitRequestFullscreen).call(player)}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&player.classList.contains('open')&&!document.fullscreenElement)closePlayer()});
-render();
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'){if(!document.getElementById('detailModal').hidden)closeDetails();else if(player.classList.contains('open')&&!document.fullscreenElement)closePlayer()}});
+persistSaved();render();
 </script>
 </body></html>
