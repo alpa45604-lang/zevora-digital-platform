@@ -1,4 +1,4 @@
-const PART_SIZE = 8 * 1024 * 1024, MAX_FILE_BYTES = 80 * 1024 * 1024 * 1024;
+const PART_SIZE = 10 * 1024 * 1024, MAX_FILE_BYTES = 80 * 1024 * 1024 * 1024;
 let cachedKeys = null, cachedKeysAt = 0;
 const json = (data,status=200,extra={}) => new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...extra}});
 function b64url(v){const s=v.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s.padEnd(Math.ceil(s.length/4)*4,"="));return Uint8Array.from(b,c=>c.charCodeAt(0))}
