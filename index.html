@@ -332,6 +332,12 @@ document.getElementById('detailClose').addEventListener('click',closeDetails);
 document.querySelector('[data-close-detail]').addEventListener('click',closeDetails);
 document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement){(player.requestFullscreen||player.webkitRequestFullscreen).call(player)}else{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus()}if(e.key==='Escape'){if(!document.getElementById('detailModal').hidden)closeDetails();else if(player.classList.contains('open')&&!document.fullscreenElement)closePlayer()}});
+search.addEventListener('input',render);
+document.querySelectorAll('#filters button').forEach(button=>button.addEventListener('click',()=>{
+ activeKind=button.dataset.kind||'all';
+ document.querySelectorAll('#filters button').forEach(other=>{other.classList.toggle('active',other===button);other.setAttribute('aria-pressed',String(other===button))});
+ render();
+}));
 persistSaved();render();
 </script>
 </body></html>
