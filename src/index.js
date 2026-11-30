@@ -1,4 +1,4 @@
-const MAX_UPLOAD_BYTES = 90 * 1024 * 1024;
+const PART_SIZE = 8 * 1024 * 1024, MAX_FILE_BYTES = 80 * 1024 * 1024 * 1024;
 let cachedKeys = null, cachedKeysAt = 0;
 const json = (data,status=200,extra={}) => new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...extra}});
 function b64url(v){const s=v.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s.padEnd(Math.ceil(s.length/4)*4,"="));return Uint8Array.from(b,c=>c.charCodeAt(0))}
@@ -16,17 +16,42 @@ async function api(req,env,url){
  if(!url.pathname.startsWith("/api/admin/"))return null;
  const auth=await adminAuth(req,env);if(auth.response)return auth.response;if(!env.MEDIA)return json({error:"R2 depolama bağlantısı eksik."},503);
  if(url.pathname==="/api/admin/media"&&req.method==="GET")return json({items:await mediaList(env)});
- if(url.pathname==="/api/admin/upload"&&req.method==="POST"){
-  const type=(req.headers.get("content-type")||"").toLowerCase(),size=Number(req.headers.get("content-length")||req.headers.get("x-zevora-size")||0);
+ if(url.pathname==="/api/admin/upload/start"&&req.method==="POST"){
+  const type=(req.headers.get("content-type")||"").toLowerCase(),size=Number(req.headers.get("x-zevora-size")||0);
   if(!["video/mp4","video/webm","video/ogg","video/quicktime"].includes(type))return json({error:"MP4, WebM, OGG veya MOV yükleyebilirsin."},415);
-  if(!size||size>MAX_UPLOAD_BYTES)return json({error:"Dosya boş veya 90 MB sınırını aşıyor."},413);
+  if(!size||size>MAX_FILE_BYTES)return json({error:"Dosya boş veya 80 GB sınırını aşıyor."},413);
   let m;try{m=JSON.parse(req.headers.get("x-zevora-metadata")||"{}")}catch{return json({error:"Medya bilgileri okunamadı."},400)}
   const title=String(m.title||"").trim().slice(0,120),rightsHolder=String(m.rightsHolder||"").trim().slice(0,180),license=String(m.license||"").trim().slice(0,180);
   if(!title||!rightsHolder||!license||m.rightsConfirmed!==true)return json({error:"Başlık, hak sahibi, lisans ve hak onayı zorunlu."},400);
   const id=crypto.randomUUID(),filename=clean(m.filename),key="media/"+id+"/"+filename;
-  await env.MEDIA.put(key,req.body,{httpMetadata:{contentType:type,cacheControl:"public, max-age=31536000, immutable"},customMetadata:{title,rightsHolder}});
-  const item={id,title,kind:["film","series","documentary"].includes(m.kind)?m.kind:"film",year:Math.max(1888,Math.min(2100,Number(m.year)||new Date().getFullYear())),runtime:String(m.runtime||"").slice(0,40),language:String(m.language||"Belirtilmedi").slice(0,50),genres:String(m.genres||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),synopsis:String(m.synopsis||"").slice(0,2000),license,rightsHolder,credit:String(m.credit||rightsHolder).slice(0,240),licenseUrl:String(m.licenseUrl||"").slice(0,500),rightsUrl:String(m.rightsUrl||"").slice(0,500),sourceUrl:String(m.sourceUrl||"").slice(0,500),mediaUrl:"/media/"+id,filename,mimeType:type,size,hostedByZevora:true,playbackVerified:false,rightsVerified:false,createdAt:new Date().toISOString(),uploadedBy:auth.claims.email};
-  await env.MEDIA.put("meta/"+id+".json",JSON.stringify(item),{httpMetadata:{contentType:"application/json; charset=utf-8"}});return json({item},201)
+  const upload=await env.MEDIA.createMultipartUpload(key,{httpMetadata:{contentType:type,cacheControl:"public, max-age=31536000, immutable"}});
+  const session={id,uploadId:upload.uploadId,key,size,type,filename,metadata:m,parts:[],totalParts:Math.ceil(size/PART_SIZE),createdAt:new Date().toISOString()};
+  await env.MEDIA.put("uploads/"+id+".json",JSON.stringify(session),{httpMetadata:{contentType:"application/json; charset=utf-8"}});
+  return json({uploadId:id,partSize:PART_SIZE,totalParts:session.totalParts},201)
+ }
+ const partRoute=/^\\/api\\/admin\\/upload\\/part\\/([0-9a-f-]{36})$/i.exec(url.pathname);
+ if(partRoute&&req.method==="PUT"){
+  const id=partRoute[1],stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({error:"Yükleme oturumu bulunamadı."},404);
+  const session=await stored.json(),partNumber=Number(url.searchParams.get("partNumber")),expected=Math.min(PART_SIZE,session.size-(partNumber-1)*PART_SIZE),actual=Number(req.headers.get("x-zevora-size")||0);
+  if(!Number.isInteger(partNumber)||partNumber<1||partNumber>session.totalParts||actual!==expected)return json({error:"Parça numarası veya boyutu geçersiz."},400);
+  const multipart=env.MEDIA.resumeMultipartUpload(session.key,session.uploadId),part=await multipart.uploadPart(partNumber,req.body);
+  session.parts=session.parts.filter(p=>p.partNumber!==partNumber);session.parts.push({partNumber:part.partNumber,etag:part.etag});
+  await env.MEDIA.put("uploads/"+id+".json",JSON.stringify(session),{httpMetadata:{contentType:"application/json; charset=utf-8"}});
+  return json({partNumber,received:true})
+ }
+ const completeRoute=/^\\/api\\/admin\\/upload\\/complete\\/([0-9a-f-]{36})$/i.exec(url.pathname);
+ if(completeRoute&&req.method==="POST"){
+  const id=completeRoute[1],stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({error:"Yükleme oturumu bulunamadı."},404);
+  const session=await stored.json();if(session.parts.length!==session.totalParts)return json({error:"Tüm dosya parçaları alınmadı."},409);
+  const multipart=env.MEDIA.resumeMultipartUpload(session.key,session.uploadId);await multipart.complete(session.parts.sort((a,b)=>a.partNumber-b.partNumber));
+  const m=session.metadata,title=String(m.title||"").trim(),rightsHolder=String(m.rightsHolder||"").trim(),license=String(m.license||"").trim();
+  const item={id,title,kind:["film","series","documentary"].includes(m.kind)?m.kind:"film",year:Math.max(1888,Math.min(2100,Number(m.year)||new Date().getFullYear())),runtime:String(m.runtime||"").slice(0,40),language:String(m.language||"Belirtilmedi").slice(0,50),genres:String(m.genres||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),synopsis:String(m.synopsis||"").slice(0,2000),license,rightsHolder,credit:String(m.credit||rightsHolder).slice(0,240),licenseUrl:String(m.licenseUrl||"").slice(0,500),rightsUrl:String(m.rightsUrl||"").slice(0,500),sourceUrl:String(m.sourceUrl||"").slice(0,500),mediaUrl:"/media/"+id,filename:session.filename,mimeType:session.type,size:session.size,hostedByZevora:true,playbackVerified:false,rightsVerified:false,createdAt:session.createdAt,uploadedBy:auth.claims.email};
+  await env.MEDIA.put("meta/"+id+".json",JSON.stringify(item),{httpMetadata:{contentType:"application/json; charset=utf-8"}});await env.MEDIA.delete("uploads/"+id+".json");return json({item},201)
+ }
+ const abortRoute=/^\\/api\\/admin\\/upload\\/([0-9a-f-]{36})$/i.exec(url.pathname);
+ if(abortRoute&&req.method==="DELETE"){
+  const id=abortRoute[1],stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({deleted:true});
+  const session=await stored.json();await env.MEDIA.resumeMultipartUpload(session.key,session.uploadId).abort();await env.MEDIA.delete("uploads/"+id+".json");return json({deleted:true})
  }
  if(url.pathname.startsWith("/api/admin/media/")&&req.method==="DELETE"){const id=url.pathname.split("/").pop();if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz içerik kimliği."},400);const obj=await env.MEDIA.get("meta/"+id+".json");if(!obj)return json({error:"İçerik bulunamadı."},404);const item=await obj.json();await Promise.all([env.MEDIA.delete(item.mediaUrl.replace("/media/","media/")),env.MEDIA.delete("meta/"+id+".json")]);return json({deleted:true})}
  return json({error:"Uç nokta bulunamadı."},404)
