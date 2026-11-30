@@ -29,7 +29,7 @@ async function api(req,env,url){
   await env.MEDIA.put("uploads/"+id+".json",JSON.stringify(session),{httpMetadata:{contentType:"application/json; charset=utf-8"}});
   return json({uploadId:id,partSize:PART_SIZE,totalParts:session.totalParts},201)
  }
- const partRoute=/^\\/api\\/admin\\/upload\\/part\\/([0-9a-f-]{36})$/i.exec(url.pathname);
+ const partRoute=url.pathname.startsWith("/api/admin/upload/part/")?[null,url.pathname.split("/").pop()]:null;
  if(partRoute&&req.method==="PUT"){
   const id=partRoute[1];if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz yükleme kimliği."},400);const stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({error:"Yükleme oturumu bulunamadı."},404);
   const session=await stored.json(),partNumber=Number(url.searchParams.get("partNumber")),expected=Math.min(PART_SIZE,session.size-(partNumber-1)*PART_SIZE),actual=Number(req.headers.get("x-zevora-size")||0);
@@ -39,7 +39,7 @@ async function api(req,env,url){
   await env.MEDIA.put("uploads/"+id+".json",JSON.stringify(session),{httpMetadata:{contentType:"application/json; charset=utf-8"}});
   return json({partNumber,received:true})
  }
- const completeRoute=/^\\/api\\/admin\\/upload\\/complete\\/([0-9a-f-]{36})$/i.exec(url.pathname);
+ const completeRoute=url.pathname.startsWith("/api/admin/upload/complete/")?[null,url.pathname.split("/").pop()]:null;
  if(completeRoute&&req.method==="POST"){
   const id=completeRoute[1];if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz yükleme kimliği."},400);const stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({error:"Yükleme oturumu bulunamadı."},404);
   const session=await stored.json();if(session.parts.length!==session.totalParts)return json({error:"Tüm dosya parçaları alınmadı."},409);
@@ -48,7 +48,7 @@ async function api(req,env,url){
   const item={id,title,kind:["film","series","documentary"].includes(m.kind)?m.kind:"film",year:Math.max(1888,Math.min(2100,Number(m.year)||new Date().getFullYear())),runtime:String(m.runtime||"").slice(0,40),language:String(m.language||"Belirtilmedi").slice(0,50),genres:String(m.genres||"").split(",").map(x=>x.trim()).filter(Boolean).slice(0,8),synopsis:String(m.synopsis||"").slice(0,2000),license,rightsHolder,credit:String(m.credit||rightsHolder).slice(0,240),licenseUrl:String(m.licenseUrl||"").slice(0,500),rightsUrl:String(m.rightsUrl||"").slice(0,500),sourceUrl:String(m.sourceUrl||"").slice(0,500),mediaUrl:"/media/"+id,filename:session.filename,mimeType:session.type,size:session.size,hostedByZevora:true,playbackVerified:false,rightsVerified:false,createdAt:session.createdAt,uploadedBy:auth.claims.email};
   await env.MEDIA.put("meta/"+id+".json",JSON.stringify(item),{httpMetadata:{contentType:"application/json; charset=utf-8"}});await env.MEDIA.delete("uploads/"+id+".json");return json({item},201)
  }
- const abortRoute=/^\\/api\\/admin\\/upload\\/([0-9a-f-]{36})$/i.exec(url.pathname);
+ const abortRoute=url.pathname.startsWith("/api/admin/upload/")?[null,url.pathname.split("/").pop()]:null;
  if(abortRoute&&req.method==="DELETE"){
   const id=abortRoute[1];if(!/^[0-9a-f-]{36}$/i.test(id))return json({error:"Geçersiz yükleme kimliği."},400);const stored=await env.MEDIA.get("uploads/"+id+".json");if(!stored)return json({deleted:true});
   const session=await stored.json();await env.MEDIA.resumeMultipartUpload(session.key,session.uploadId).abort();await env.MEDIA.delete("uploads/"+id+".json");return json({deleted:true})
