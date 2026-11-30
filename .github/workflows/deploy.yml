@@ -1,29 +1,60 @@
 name: Deploy ZEVORA to Cloudflare Workers
 
 on:
-  push:
-    branches:
-      - main
+  pull_request:
+    branches: [main]
     paths:
+      - "index.html"
       - "public/**"
+      - "src/**"
       - "wrangler.jsonc"
       - ".github/workflows/deploy.yml"
+      - "scripts/**"
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "public/**"
+      - "src/**"
+      - "wrangler.jsonc"
+      - ".github/workflows/deploy.yml"
+      - "scripts/**"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Validate Worker JavaScript
+        run: node --check src/index.js
+      - name: Validate inline browser JavaScript
+        run: node scripts/validate-inline-js.mjs
 
-      - name: Deploy static assets to Cloudflare Workers
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Create R2 media bucket if needed
+        uses: cloudflare/wrangler-action@v4
+        continue-on-error: true
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: r2 bucket create zevora-media --config wrangler.jsonc
+      - name: Deploy ZEVORA Worker and static assets
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
-          command: deploy ./src/index.js --config wrangler.jsonc
+          command: deploy --config wrangler.jsonc
