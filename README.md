@@ -24,7 +24,7 @@ Cloudflare Wrangler yapılandırması `wrangler.jsonc` içindedir.
 
 ## Yayınlama ve medya durumu
 
-Bu depo, katalog arayüzünü ve lisans/kaynak kayıtlarını içerir. R2/Stream medya depolaması, video aktarımı, HLS paketleme ve uçtan uca gerçek cihaz testleri henüz yapılandırılmış değildir. Bu nedenle `playbackVerified` ve `hostedByZevora` alanları yalnızca ilgili doğrulamalar gerçekten tamamlandığında `true` yapılmalıdır.
+Bu depo, katalog arayüzünü ve lisans/kaynak kayıtlarını içerir. Wrangler yapılandırmasında `MEDIA` → `zevora-media` R2 binding'i tanımlıdır; Worker multipart yükleme, metadata kaydı ve HTTP Range destekli doğrudan video akışı sağlar. Ancak Cloudflare hesabında bucket'ın gerçekten oluşturulduğu, erişim secrets'larının geçerli olduğu veya herhangi bir filmin R2'ye yüklendiği bu depodan tek başına doğrulanamaz. HLS paketleme ve uçtan uca gerçek cihaz testleri tamamlanmamıştır. Bu nedenle `playbackVerified` ve `hostedByZevora` alanları yalnızca ilgili doğrulamalar gerçekten tamamlandığında `true` yapılmalıdır.
 
 Harici kaynak bağlantısı, ZEVORA tarafından barındırılan veya oynatılması test edilmiş içerik anlamına gelmez. Her eserin lisans ve atıf koşulları kendi kayıtlarında gösterilir.
 

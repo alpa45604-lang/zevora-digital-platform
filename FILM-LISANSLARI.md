@@ -1,13 +1,13 @@
 # ZEVORA — Lisans, hak sahibi ve yayın kaydı
 
-Son katalog kontrolü: 29 Kasım 2026.
+Son katalog kontrolü: 2 Aralık 2026.
 
 ## Gerçek ilerleme
 
-- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 7 / 200
-- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 7
+- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 11 / 200
+- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 11
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
-- Bu beş kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
+- Bu on bir kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
 
 ---
 
@@ -111,14 +111,14 @@ Son katalog kontrolü: 29 Kasım 2026.
 
 ## ZEVORA oynatma altyapısı — eksik
 
-Mevcut `wrangler.jsonc` yalnızca `./public` statik varlık dizinini tanımlıyor. Cloudflare R2 bucket veya Cloudflare Stream binding'i görünmüyor. Bu nedenle:
+- `wrangler.jsonc` içinde `MEDIA` → `zevora-media` Cloudflare R2 binding'i tanımlıdır.
+- `src/index.js` R2 multipart yükleme, metadata kaydı ve `/media/{id}` üzerinden HTTP Range destekli doğrudan video akışı uygular.
+- GitHub Actions iş akışı Cloudflare API tokenı ve hesap kimliği ister; ayrıca R2 bucket'ını oluşturmayı dener. Bu çalışmada Cloudflare hesabına veya bucket'a doğrudan erişim yoktu; bucket'ın gerçekten mevcut olduğu ve üretim Worker'ında binding'in çalıştığı doğrulanamadı.
+- HLS paketleme/dönüştürme hattı bu depoda uygulanmış değil. Mevcut akış MP4, WebM, OGG veya MOV dosyalarını R2 üzerinden Range istekleriyle sunacak şekilde tasarlanmıştır.
+- Bu on bir yapımın hiçbiri R2'ye yüklenmiş değildir. Harici Commons dosyaları ZEVORA'nın kendi depolaması veya oynatması gibi gösterilmez.
+- `playbackVerified` ve `hostedByZevora` bütün katalog kayıtlarında `false` kalır; gerçek cihaz testi yapılmadan içerik izlenebilir sayılmaz.
 
-1. Beş yapımın dosyaları ZEVORA'ya yüklenmiş değildir.
-2. HLS paketleme, çoklu kalite ve ZEVORA alan adından video dağıtımı kurulmuş değildir.
-3. Harici dosya bağlantıları kayıtlıdır; bunlar ZEVORA'nın kendi barındırdığı dosya gibi sunulmaz.
-4. Oynatma testi tamamlanana kadar arayüz içerikleri "lisansı doğrulandı · oynatma testi bekliyor" olarak gösterir.
-
-Tam oynatma için bir R2 bucket veya Cloudflare Stream hesabı, uygun yükleme erişimi ve sonrasında mobil/masaüstü gerçek oynatma testi gerekir. Bu erişim bu çalışmada mevcut değildi.
+Tam yayın için Cloudflare API erişimi/secrets, `zevora-media` bucket'ının oluşturulması veya doğrulanması, dosyaların R2'ye aktarılması ve masaüstü/mobil gerçek oynatma testleri gerekir. HLS istenirse ayrıca paketleme/segmentleme altyapısı kurulmalıdır.
 
 ## Dizi ve mini dizi
 
@@ -234,3 +234,79 @@ Açık lisanslı ham röportaj görüntüleri yayımlanmış olsa da kaynaklar b
 
 - **Dağıtım kontrolü:** `wrangler.jsonc` yalnızca `./public` statik varlık dizinini tanımlıyor; R2 veya Stream binding'i yok. Canlı Worker URL'si bu çalışmada web erişim aracından okunamadı; TinyFish tarayıcı denetimi de sağlayıcı bakiyesi 0 USD olduğu için başlatılamadı. Bu nedenle Cloudflare dağıtımı ve canlı katalog görünümü doğrulanamadı.
 - **Eksik altyapı:** R2 bucket veya Cloudflare Stream hesabı ve yükleme yetkisi; dosya aktarımı; HLS/MP4 paketleme; mobil/masaüstü uçtan uca oynatma testi.
+
+
+## 2 Aralık 2026 araştırma sonucu
+
+- Ana dalın mevcut kataloğu 7 kayıt üzerinden başlık ve kimlik bazında karşılaştırıldı; mükerrer bulunmadı.
+- Resmî Hindistan Dışişleri Bakanlığı belgesel kataloğu/addendum kayıtları ile Wikimedia Commons CC BY 3.0 lisans ve tam dosya kayıtları birlikte doğrulanan **4 yeni uzun belgesel** eklendi.
+- Güncel toplam: **11 / 200** — **10 belgesel + 1 kurmaca uzun metrajlı film**.
+- Özgün dil dağılımı: **7 İngilizce, 1 Ho, 1 Hollandaca, 1 İspanyolca, 1 Arapça**. Türkçe orijinal **0**, Türkçe dublaj **0**. Yeni dört kayıt İngilizce özgün dildir; Türkçe dublaj/altyazı doğrulanmadı.
+- Yeni kayıtların tamamı 40 dakikanın üzerindedir; fragman, kısa film, bölüm veya çözünürlük varyantı değildir.
+
+### 8. Adorning the World
+
+- **Yıl / süre:** 2014 · 52 dakika 19 saniye (Commons dosyası); resmî MEA kataloğu 53 dakika olarak listeler.
+- **Tür:** Uzun belgesel · kültür · tarih · ekonomi · sanat.
+- **Türkçe açıklama:** Hindistan'ın mücevher ve kuyumculuk sektörünün tarihsel gelişimini; geleneksel işçilik, tasarım, üretim ve küresel ticaretle ilişkisi üzerinden inceler.
+- **Özgün dil / dublaj:** İngilizce; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi / atıf:** Indian Diplomacy / Ministry of External Affairs, Government of India; yönetmen Arun Chadha.
+- **Lisans:** CC BY 3.0; ticari yeniden dağıtım ve uyarlama atıf koşuluyla serbesttir.
+- **Lisans metni:** https://creativecommons.org/licenses/by/3.0/
+- **Lisans kanıtı:** https://commons.wikimedia.org/wiki/File:Adorning_the_World.webm
+- **Resmî yapım kaydı:** https://www.mea.gov.in/Uploads/PublicationDocs/24686_Documentary_Catalogue_2015.pdf#page=13
+- **Poster kaynağı:** https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Adorning_the_World.webm/960px--Adorning_the_World.webm.jpg
+- **Doğrudan medya dosyası:** https://upload.wikimedia.org/wikipedia/commons/b/b4/Adorning_the_World.webm
+- **Dosya biçimi:** WebM / VP9-Opus; yaklaşık 1.02 GB, 1920×1080.
+- **ZEVORA oynatma durumu:** Dosya R2'ye aktarılmadı ve cihaz testi yapılmadı. İzlenebilir değil.
+
+### 9. Bridging Worlds: A Meeting of Minds — The Story of Indians in the United Kingdom
+
+- **Yıl / süre:** 2014 · 42 dakika 16 saniye.
+- **Tür:** Uzun belgesel · kültür · tarih · göç · toplum.
+- **Türkçe açıklama:** Britanya'daki Hint diasporasının sömürge geçmişinden günümüz göçüne uzanan yolculuğunu; kültürel bağları, toplumsal katkıları ve iki ülke arasındaki ilişkileri anlatır.
+- **Özgün dil / dublaj:** İngilizce; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi / atıf:** Indian Diplomacy / Ministry of External Affairs, Government of India; yönetmen Priyanka Kuriakose.
+- **Lisans:** CC BY 3.0.
+- **Lisans metni:** https://creativecommons.org/licenses/by/3.0/
+- **Lisans kanıtı:** https://commons.wikimedia.org/wiki/File:Bridging_Worlds_A_Meeting_of_Minds-_The_Story_of_Indians_in_the_United_Kingdom.webm
+- **Resmî yapım kaydı:** https://meacms.mea.gov.in/Uploads/PublicationDocs/24686_Documentary_Catalogue_2015.pdf#page=32
+- **Poster kaynağı:** https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bridging_Worlds_A_Meeting_of_Minds-_The_Story_of_Indians_in_the_United_Kingdom.webm/960px--Bridging_Worlds_A_Meeting_of_Minds-_The_Story_of_Indians_in_the_United_Kingdom.webm.jpg
+- **Doğrudan medya dosyası:** https://upload.wikimedia.org/wikipedia/commons/f/f3/Bridging_Worlds_A_Meeting_of_Minds-_The_Story_of_Indians_in_the_United_Kingdom.webm
+- **Dosya biçimi:** WebM / VP9-Opus; yaklaşık 739.5 MB, 1920×1080.
+- **ZEVORA oynatma durumu:** Dosya R2'ye aktarılmadı ve cihaz testi yapılmadı. İzlenebilir değil.
+
+### 10. Aneka Rasa
+
+- **Yıl / süre:** 2005 · 49 dakika 28 saniye (Commons dosyası); resmî MEA kataloğu 50 dakika olarak listeler.
+- **Tür:** Uzun belgesel · kültür · tarih · gezi · toplum.
+- **Türkçe açıklama:** Hindistan ile Endonezya arasındaki tarihî ve kültürel etkileşimi; dans, destan, dil, tekstil, müzik ve gündelik yaşam geleneklerindeki benzerlikler üzerinden araştırır.
+- **Özgün dil / dublaj:** İngilizce; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi / atıf:** Indian Diplomacy / Ministry of External Affairs, Government of India; yönetmen Angana Zhaveri (MEA kataloğundaki yazım).
+- **Lisans:** CC BY 3.0.
+- **Lisans metni:** https://creativecommons.org/licenses/by/3.0/
+- **Lisans kanıtı:** https://commons.wikimedia.org/wiki/File:Aneka_Rasa.webm
+- **Resmî yapım kaydı:** https://www.mea.gov.in/Uploads/PublicationDocs/24686_Documentary_Catalogue_2015.pdf#page=17
+- **Poster kaynağı:** https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Aneka_Rasa.webm/500px--Aneka_Rasa.webm.jpg
+- **Doğrudan medya dosyası:** https://upload.wikimedia.org/wikipedia/commons/d/d5/Aneka_Rasa.webm
+- **Dosya biçimi:** WebM / VP9-Opus; yaklaşık 216.98 MB, 656×480.
+- **ZEVORA oynatma durumu:** Dosya R2'ye aktarılmadı ve cihaz testi yapılmadı. İzlenebilir değil.
+
+### 11. Black Pepper White Pepper — Stories from the Trenches
+
+- **Yıl / süre:** 2015 · 51 dakika 59 saniye (Commons dosyası); resmî MEA addendum kataloğu 52 dakika olarak listeler.
+- **Tür:** Uzun belgesel · tarih · savaş · biyografi · arşiv.
+- **Türkçe açıklama:** Birinci Dünya Savaşı'nda Britanya ordusunda savaşan Hint askerlerinin cephe mektupları ve ailelerinin tanıklıkları üzerinden askerlerin deneyimlerini ve tarihsel katkılarını inceler.
+- **Özgün dil / dublaj:** İngilizce; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi / atıf:** Indian Diplomacy / Ministry of External Affairs, Government of India; yönetmen Ishani K. Dutta.
+- **Lisans:** CC BY 3.0.
+- **Lisans metni:** https://creativecommons.org/licenses/by/3.0/
+- **Lisans kanıtı:** https://commons.wikimedia.org/wiki/File:Black_Pepper_White_Pepper_-_Stories_from_the_Trenches.webm
+- **Resmî yapım kaydı:** https://www.mea.gov.in/Uploads/PublicationDocs/28480_Addendum_catalogue_2015.pdf#page=15
+- **Poster kaynağı:** https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Black_Pepper_White_Pepper_-_Stories_from_the_Trenches.webm/250px--Black_Pepper_White_Pepper_-_Stories_from_the_Trenches.webm.jpg
+- **Doğrudan medya dosyası:** https://upload.wikimedia.org/wikipedia/commons/e/ea/Black_Pepper_White_Pepper_-_Stories_from_the_Trenches.webm
+- **Dosya biçimi:** WebM / VP9-Opus; yaklaşık 86.51 MB, 320×240.
+- **ZEVORA oynatma durumu:** Dosya R2'ye aktarılmadı ve cihaz testi yapılmadı. İzlenebilir değil.
+
+- **Altyapı:** R2 binding'i ve Range destekli doğrudan medya akışı kodda tanımlıdır; bu çalışmada Cloudflare hesabı/bucket erişimi doğrulanamadı. HLS paketleme henüz yoktur. Hiçbir dosya ZEVORA depolamasına yüklenmedi.
+- **Canlı site:** Worker adresi bu çalışmada okunamadı; canlı katalog görünümü ve Cloudflare dağıtım sonucu doğrulanamadı. Bu nedenle yeni kayıtlar izlenebilir olarak işaretlenmedi.
