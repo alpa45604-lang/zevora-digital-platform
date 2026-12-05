@@ -310,3 +310,16 @@ Açık lisanslı ham röportaj görüntüleri yayımlanmış olsa da kaynaklar b
 
 - **Altyapı:** R2 binding'i ve Range destekli doğrudan medya akışı kodda tanımlıdır; bu çalışmada Cloudflare hesabı/bucket erişimi doğrulanamadı. HLS paketleme henüz yoktur. Hiçbir dosya ZEVORA depolamasına yüklenmedi.
 - **Canlı site:** Worker adresi bu çalışmada okunamadı; canlı katalog görünümü ve Cloudflare dağıtım sonucu doğrulanamadı. Bu nedenle yeni kayıtlar izlenebilir olarak işaretlenmedi.
+
+
+## 5 Aralık 2026 araştırma sonucu
+
+- Ana dal `main` üzerindeki lisans kataloğu yeniden okundu. Katalogda 11 hakları doğrulanmış uzun yapım kaydı bulunuyor; önceki kayıtların kimlikleri ve başlıkları korunarak mükerrer kontrolü yapıldı.
+- Bu çalışmada, hem dünya çapında yeniden dağıtım hakkı hem de ZEVORA'ya alınabilecek tam eser dosyası için gerekli kanıtları birlikte sağlayan yeni bir uzun metrajlı film/belgesel doğrulanamadı. **Yeni kayıt: 0.**
+- Araştırmada Dominion (2018) kaydının Commons sayfası yeniden kontrol edildi: dosya 120 dakika, tam WebM ve CC BY 4.0 olarak listeleniyor; ancak bu eser zaten katalogda bulunduğundan yeni kayıt oluşturulmadı. Kaynak: https://commons.wikimedia.org/wiki/File:Dominion_(2018)_%E2%80%93_full_documentary.webm
+- Panopticon dosyasının Commons sayfası CC BY 3.0 lisansını ve Peter Vlemmix atfını gösteriyor; ancak bu eser de mevcut katalogda yer aldığından tekrar eklenmedi. Kaynak: https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm
+- Commons video yönergeleri, videodaki görüntülerin yanı sıra ses ve üçüncü taraf müzik haklarının da temizlenmesini şart koşuyor. Kaynak: https://commons.wikimedia.org/wiki/Commons:Video/en
+- Canlı Worker adresi bu denetimde web erişim aracıyla okunamadı. GitHub depo ana sayfası da web aracıyla açılamadı; buna karşılık dosya içeriği GitHub bağlantısı üzerinden başarıyla alındı. Bu nedenle canlı dağıtımın güncel sürümü doğrulanamadı.
+- Katalog toplamı **11 / 200** (10 belgesel + 1 kurmaca uzun metrajlı film) olarak kaldı. Mevcut dil kaydı: 7 İngilizce, 1 Ho, 1 Hollandaca, 1 İspanyolca, 1 Arapça; Türkçe orijinal 0, Türkçe dublaj 0.
+- ZEVORA R2/Stream'e yüklenmiş ve uçtan uca oynatma testi tamamlanmış kayıt **0 / 11**. R2 bucket erişimi, Cloudflare API yetkisi ve gerçek cihaz testi doğrulanmadı. Harici video dosyaları ZEVORA oynatması gibi gösterilmedi.
+- Hedefe dahil kayıtlar ile oynatma doğrulaması ayrı tutuldu; hiçbir kayıt izlenebilir olarak işaretlenmedi.
