@@ -1,6 +1,6 @@
 # ZEVORA — Lisans, hak sahibi ve yayın kaydı
 
-Son katalog kontrolü: 2 Aralık 2026.
+Son katalog kontrolü: 5 Aralık 2026.
 
 ## Gerçek ilerleme
 
