@@ -323,3 +323,22 @@ Açık lisanslı ham röportaj görüntüleri yayımlanmış olsa da kaynaklar b
 - Katalog toplamı **11 / 200** (10 belgesel + 1 kurmaca uzun metrajlı film) olarak kaldı. Mevcut dil kaydı: 7 İngilizce, 1 Ho, 1 Hollandaca, 1 İspanyolca, 1 Arapça; Türkçe orijinal 0, Türkçe dublaj 0.
 - ZEVORA R2/Stream'e yüklenmiş ve uçtan uca oynatma testi tamamlanmış kayıt **0 / 11**. R2 bucket erişimi, Cloudflare API yetkisi ve gerçek cihaz testi doğrulanmadı. Harici video dosyaları ZEVORA oynatması gibi gösterilmedi.
 - Hedefe dahil kayıtlar ile oynatma doğrulaması ayrı tutuldu; hiçbir kayıt izlenebilir olarak işaretlenmedi.
+
+
+---
+
+## 8 Aralık 2026 — katalog ve lisans denetimi
+
+- Ana dal `main` üzerindeki `index.html`, `public/index.html`, `README.md` ve bu lisans dosyası kontrol edildi. Katalogdaki hedefe sayılan kayıt sayısı **11**; mevcut kayıtlar arasında yeni ekleme yapılmadı.
+- Wikimedia Commons'taki **Panopticon** ve **Dominion** kayıtları mevcut katalogdaki yapımlarla aynı eserlerdir; mükerrer kayıt oluşturulmadı. Commons sayfaları sırasıyla 57 dk 15 sn / CC BY 3.0 ve 120 dk / CC BY 4.0 bilgilerini gösteriyor.
+- **Experience the world's first ski descent of K2 with Andrzej Bargiel** kaydı 12 dk 10 sn olduğundan kısa yapım; ayrıca açıklaması tam belgesel yerine Red Bull'daki daha uzun filme yönlendiriyor. 200 hedefine eklenmedi.
+- **Iwao Hakamata: Rituals of Deliverance** aramasında bulunan Commons sonuçları yalnızca film karesi görselleridir; tam film dosyası ve bağımsız yayınlama izni kanıtı değildir. Eklenmedi.
+- Yeni adayların hiçbirinde hem 40 dakika üzeri tamamlanmış eser hem de dünya çapında ticari yeniden dağıtım iznini ve doğrudan tam dosyayı birlikte doğrulayan yeterli kanıt bulunmadı. Bu nedenle bu çalışmada yeni kayıt: **0**.
+
+### Canlı yayın ve oynatma kontrolü
+
+- Canlı Worker adresi bu kontrolde web erişim aracı üzerinden açılamadı; HTTP durum kodu ve dağıtım sürümü doğrulanamadı.
+- R2/Stream hesabı, bucket erişimi ve dosya aktarımı bu çalışmada doğrulanmadı. Katalogdaki 11 kaydın tamamında `playbackVerified=false` ve `hostedByZevora=false` kalır.
+- Bu denetim bir lisans/araştırma güncellemesidir; video yükleme, HLS dönüştürme veya canlı dağıtım yapıldığı anlamına gelmez.
+
+Kaynak kontrolleri: [Panopticon — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm), [Dominion — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dominion_(2018)_%E2%80%93_full_documentary.webm), [K2 kısa video — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Experience_the_world%27s_first_ski_descent_of_K2_with_Andrzej_Bargiel.webm), [Iwao Hakamata görsel kaydı](https://commons.wikimedia.org/wiki/File:Iwao_Hakamata_Rituals_of_Deliverance_(Full_Documentary%E3%83%BBEnglish_Subtitled)_-_YouTube_at_1007_(cropped).png).
