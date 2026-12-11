@@ -5,9 +5,9 @@ Son katalog kontrolü: 11 Aralık 2026.
 ## Gerçek ilerleme
 
 - **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 13 / 200
-- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 11
+- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 13
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
-- Bu on bir kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
+- Bu on üç kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
 
 ---
 
