@@ -1,10 +1,10 @@
 # ZEVORA — Lisans, hak sahibi ve yayın kaydı
 
-Son katalog kontrolü: 8 Aralık 2026.
+Son katalog kontrolü: 11 Aralık 2026.
 
 ## Gerçek ilerleme
 
-- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 11 / 200
+- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 13 / 200
 - **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 11
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
 - Bu on bir kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
@@ -342,3 +342,32 @@ Açık lisanslı ham röportaj görüntüleri yayımlanmış olsa da kaynaklar b
 - Bu denetim bir lisans/araştırma güncellemesidir; video yükleme, HLS dönüştürme veya canlı dağıtım yapıldığı anlamına gelmez.
 
 Kaynak kontrolleri: [Panopticon — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:FULL_DOCUMENTARY_-_Panopticon_privacy_-_Peter_Vlemmix.webm), [Dominion — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dominion_(2018)_%E2%80%93_full_documentary.webm), [K2 kısa video — Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Experience_the_world%27s_first_ski_descent_of_K2_with_Andrzej_Bargiel.webm), [Iwao Hakamata görsel kaydı](https://commons.wikimedia.org/wiki/File:Iwao_Hakamata_Rituals_of_Deliverance_(Full_Documentary%E3%83%BBEnglish_Subtitled)_-_YouTube_at_1007_(cropped).png).
+
+
+## 12. MarginalizedAadhaar
+- **Yıl / süre:** 2021 · 69 dakika 3 saniye
+- **Tür:** Uzun belgesel · teknoloji · toplum · araştırma · biyometri
+- **Türkçe açıklama:** Hindistan'ın Aadhaar biyometrik kimlik programının yaygınlaşması sırasında farklı toplulukların yaşadığı dışlanmayı; kimlik doğrulama, mahremiyet ve dijital eşitsizlik ekseninde araştırır.
+- **Özgün dil / dublaj:** Çok dilli; Türkçe dublaj yok. İngilizce altyazı mevcut; Türkçe altyazı doğrulanmadı.
+- **Hak sahibi:** Subhashish Panigrahi.
+- **Lisans:** CC BY-SA 4.0; dosya sahibi Commons kaydında telif hakkı sahibi olarak lisansı açıkça beyan ediyor.
+- **Kanıt:** https://commons.wikimedia.org/wiki/File:MarginalizedAadhaar_2021.webm · https://psubhashish.com/marginalized-aadhaar
+- **Poster:** Commons film karesi; ayrı poster değil.
+- **Tam dosya:** https://upload.wikimedia.org/wikipedia/commons/8/8e/MarginalizedAadhaar_2021.webm
+- **Oynatma:** R2'ye aktarılmadı, cihaz testi yapılmadı; izlenebilir değil.
+
+## 13. Orang-U: An Ape Goes To College
+- **Yıl / süre:** 2017 · 47 dakika 32 saniye
+- **Tür:** Uzun metrajlı bağımsız kurmaca · komedi · aile
+- **Türkçe açıklama:** Bir orangutanın üniversiteye kaydolmasıyla kampüs yaşamında başlayan sıra dışı olayları konu alan bağımsız komedi. Yönetmen Matt Lee'nin ilk uzun metrajlı filmidir.
+- **Özgün dil / dublaj:** İngilizce; Türkçe dublaj yok. Türkçe altyazı doğrulanmadı.
+- **Hak sahibi:** Matt Lee / Rogue Trader Motion Picture Company.
+- **Lisans:** CC BY-SA 4.0; hak sahibinin resmî sitesi lisansı bildiriyor. Commons kaydında Matt Lee'nin beyanı ve VRT izin kaydı #2017070910008888 bulunuyor.
+- **Resmî film/lisans:** https://orangumovie.com/ · https://orangumovie.com/downloads/
+- **Kanıt ve süre:** https://commons.wikimedia.org/wiki/File:Orang-U_--_An_Ape_Goes_To_College_(2017).ogv
+- **Poster:** Commons film karesi; ayrı poster değil.
+- **Tam film MP4:** https://archive.org/download/orangumovie/Orang-u-AnApeGoesToCollege3.mp4
+- **Oynatma:** R2'ye aktarılmadı, cihaz testi yapılmadı; izlenebilir değil.
+
+## 11 Aralık 2026 araştırma notu
+Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. Kısa film, fragman veya bölüm eklenmedi. MarginalizedAadhaar çok dilli, Orang-U İngilizce etiketlendi. Her iki eser CC BY-SA kapsamında ticari yeniden dağıtıma uygundur; uyarlama yapılırsa ShareAlike şartı korunmalıdır. Harici dosyalar ZEVORA tarafından barındırılıyormuş gibi gösterilmez.
