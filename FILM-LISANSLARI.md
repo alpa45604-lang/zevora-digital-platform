@@ -4,8 +4,8 @@ Son katalog kontrolü: 11 Aralık 2026.
 
 ## Gerçek ilerleme
 
-- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 13 / 200
-- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 13
+- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 9 / 200
+- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 9
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
 - Bu on üç kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
 
@@ -371,3 +371,16 @@ Kaynak kontrolleri: [Panopticon — Wikimedia Commons](https://commons.wikimedia
 
 ## 11 Aralık 2026 araştırma notu
 Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. Kısa film, fragman veya bölüm eklenmedi. MarginalizedAadhaar çok dilli, Orang-U İngilizce etiketlendi. Her iki eser CC BY-SA kapsamında ticari yeniden dağıtıma uygundur; uyarlama yapılırsa ShareAlike şartı korunmalıdır. Harici dosyalar ZEVORA tarafından barındırılıyormuş gibi gösterilmez.
+
+
+## 17 Aralık 2026 — katalog tutarlılığı ve yeni hak araştırması
+
+- `main` dalındaki `index.html` ve `public/index.html` katalog dizileri ayrı ayrı sayıldı; ikisinde de hedefe dahil, `rightsVerified=true` ve `countsTowardTarget=true` olan **9 benzersiz uzun yapım** var. İki dosyanın katalog başlıkları birbiriyle eşleşiyor.
+- Önceki bu dosyanın üst bölümündeki **13 / 200** sayısı katalog koduyla uyuşmuyordu; doğrulanabilir kayıt sayısı **9 / 200** olarak düzeltildi. Dağılım: **7 belgesel + 2 kurmaca uzun metraj**. Kısa film, fragman, bölüm veya farklı çözünürlükler dahil edilmedi.
+- IFN açık film kataloğu tarandı. Listede yer alan birçok CC yapımı 40 dakikanın altında; örneğin *Beyond the Dunes* 7 dakika, *Nature of Australia* 4 dakika. Bunlar hedef dışı kısa yapımlardır. IFN'nin ABD kamu malı bölümündeki eserler de Türkiye/dünya çapında hak durumu ayrıca kanıtlanmadığından eklenmedi.
+- IFN'nin *Paywall* kaydı mevcut katalogla aynı eserdir; mükerrer ekleme yapılmadı. IFN'nin lisans açıklaması CC BY 4.0 ve yapımcı tarafından ücretsiz indirme/akış için yayımlandığını doğrular: https://www.theindiefilmnetwork.com/movies/paywall-the-business-of-scholarship
+- Yeni araştırmada hem uzun metraj koşulunu hem de dünya çapında yeniden dağıtım hakkı ile tam eser dosyası şartını birlikte sağlayan yeni aday doğrulanamadı. **Bu çalışmada yeni kayıt: 0.**
+- Dil: katalogdaki kayıtlar arasında Türkçe orijinal veya Türkçe dublaj doğrulanmış kayıt yok; Türkçe dublaj **0**, Türkçe orijinal **0**. Kayıtların özgün dil bilgileri katalog alanlarında korunuyor.
+- ZEVORA depolamasında barındırılan ve uçtan uca gerçek oynatma testi tamamlanan kayıt **0 / 9**. Hiçbir kaydın `playbackVerified` veya `hostedByZevora` alanı değiştirilmedi.
+- Canlı Worker adresi bu kontrolde web erişim aracıyla açılamadı; HTTP yanıtı, dağıtım sürümü ve canlı katalog görünümü doğrulanamadı. GitHub dosyaları erişilebilir. R2/Stream kimlik bilgileri ve bucket erişimi mevcut araçlarla doğrulanamadı; medya yüklenmedi.
+- Sonraki engeller: Cloudflare API tokenı ve hesap kimliği, R2 bucket erişimi, dosyaların R2'ye aktarılması ve gerçek cihaz oynatma testleri. HLS paketleme hattı da ayrıca gereklidir; mevcut Worker tasarımı Range destekli doğrudan medya akışıdır.
