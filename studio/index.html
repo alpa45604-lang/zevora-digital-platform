@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zevora Studio</title>
+<style>
+:root{--ink:#182033;--muted:#7b8497;--line:#e7eaf0;--blue:#6558f5;--bg:#f5f6fa}
+*{box-sizing:border-box}body{margin:0;font:14px Inter,system-ui,Arial;color:var(--ink);background:var(--bg)}
+.top{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.brand{font-size:21px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--blue)}.actions{display:flex;gap:9px;align-items:center}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer;background:#f0efff;color:#4d42d5}button.primary{background:var(--blue);color:white}button.ghost{background:#f4f5f8;color:#424b5d}button:hover{filter:brightness(.97)}
+.app{display:grid;grid-template-columns:240px minmax(360px,1fr) 260px;height:calc(100vh - 62px)}
+.side{background:#fff;padding:18px;border-right:1px solid var(--line);overflow:auto}.right{border-right:0;border-left:1px solid var(--line)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#858da0;margin:5px 0 14px}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool{background:#f7f7fb;border:1px solid var(--line);padding:15px 8px;text-align:center;border-radius:11px;color:#384156}.tool b{display:block;font-size:21px;margin-bottom:6px}
+.section{margin-bottom:25px}.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:6px 0 12px;background:#fff;color:var(--ink)}
+.workspace{display:flex;flex-direction:column;min-width:0}.toolbar{height:55px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px}
+.stage-wrap{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:35px;background:#eceef4}
+#stage{width:800px;height:450px;background:white;position:relative;box-shadow:0 12px 45px #17213b20;overflow:hidden;flex:none}
+.node{position:absolute;min-width:30px;min-height:20px;cursor:move;user-select:none;touch-action:none;outline:1px solid transparent;white-space:pre-wrap}
+.node.selected{outline:2px solid var(--blue)}.node img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+#empty{position:absolute;inset:0;display:grid;place-items:center;color:#9aa2b3;pointer-events:none}
+.layer{padding:10px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;background:white;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer.active{border-color:var(--blue);background:#f3f1ff}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:26px;height:26px;border-radius:50%;border:2px solid #ddd;cursor:pointer}
+.bottom{background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+@media(max-width:900px){.app{grid-template-columns:190px minmax(300px,1fr)}.right{display:none}.side{padding:12px}.stage-wrap{justify-content:flex-start}}
+@media(max-width:560px){.app{grid-template-columns:1fr;height:auto;min-height:calc(100vh - 62px)}.side{border:0;border-bottom:1px solid var(--line)}.toolgrid{grid-template-columns:repeat(4,1fr)}.tool{padding:8px 2px;font-size:11px}.tool b{font-size:17px}.stage-wrap{min-height:55vh;padding:18px}.top{padding:0 12px}.brand{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">zevora<span>studio</span></div><div class="actions"><span class="small" id="status">Tüm değişiklikler bu cihazda</span><button class="ghost" id="save">Projeyi indir</button><button class="primary" id="export">PNG dışa aktar</button></div></header>
+<div class="app">
+<aside class="side">
+ <div class="section"><h3>Ekle</h3><div class="toolgrid">
+ <button class="tool" id="addText"><b>T</b>Metin</button><button class="tool" id="addRect"><b>▰</b>Şekil</button><button class="tool" id="addCircle"><b>●</b>Daire</button><button class="tool" id="addImage"><b>▧</b>Görsel</button>
+ </div><input id="imageInput" type="file" accept="image/*" hidden></div>
+ <div class="section"><h3>Hazır boyutlar</h3><button class="field" data-size="800,450">Sunum · 16:9</button><button class="field" data-size="1080,1080">Instagram · Kare</button><button class="field" data-size="1080,1920">Hikâye · Dikey</button></div>
+ <div class="section"><h3>Arka plan</h3><div class="swatches"><button class="swatch" data-bg="#ffffff" style="background:#fff"></button><button class="swatch" data-bg="#f2e9ff" style="background:#f2e9ff"></button><button class="swatch" data-bg="#e8f4ff" style="background:#e8f4ff"></button><button class="swatch" data-bg="#15213d" style="background:#15213d"></button><button class="swatch" data-bg="#fce7df" style="background:#fce7df"></button></div><input class="field" type="color" id="bgColor" value="#ffffff"></div>
+ <div class="section"><h3>Şablonlar</h3><button class="field" id="template1">Modern duyuru</button><button class="field" id="template2">Sosyal medya postu</button></div>
+</aside>
+<main class="workspace"><div class="toolbar"><button class="ghost" id="front">Öne getir</button><button class="ghost" id="back">Arkaya gönder</button><button class="ghost" id="duplicate">Çoğalt</button><button class="ghost" id="delete">Sil</button><button class="ghost" id="undo">Geri al</button></div>
+<div class="stage-wrap"><div id="stage"><div id="empty">Soldan bir öğe ekleyerek tasarıma başla</div></div></div>
+<div class="bottom"><span id="dimensions">800 × 450 px</span><span>Öğeleri sürükleyerek konumlandır</span><span>Zevora Studio</span></div></main>
+<aside class="side right"><div class="section"><h3>Öğe ayarları</h3><label class="small">Metin / içerik</label><textarea class="field" id="content" rows="3" placeholder="Seçili öğenin metni"></textarea><label class="small">Yazı boyutu</label><input class="field" id="fontSize" type="number" min="8" max="160" value="36"><label class="small">Renk</label><input class="field" id="color" type="color" value="#182033"><label class="small">Genişlik</label><input class="field" id="width" type="number" min="20" value="260"><label class="small">Yükseklik</label><input class="field" id="height" type="number" min="20" value="100"><label class="small">Yazı tipi</label><select class="field" id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Impact</option><option>monospace</option></select></div>
+<div class="section"><h3>Katmanlar</h3><div id="layers"><p class="small">Henüz öğe yok.</p></div></div><p class="small">Not: Projeler tarayıcında çalışır. Bu sürümde yapay zekâ video üretimi için harici bir video modeli bağlantısı bulunmuyor.</p></aside>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+const stage=document.getElementById('stage'),layers=document.getElementById('layers'),empty=document.getElementById('empty');let selected=null,items=[],history=[];
+function snap(){history.push(stage.innerHTML);if(history.length>25)history.shift()}
+function select(el){document.querySelectorAll('.node').forEach(n=>n.classList.remove('selected'));selected=el;if(el)el.classList.add('selected');sync()}
+function add(type,text=''){snap();let el=document.createElement('div');el.className='node';el.dataset.type=type;el.style.left='250px';el.style.top='150px';el.style.width=type==='text'?'300px':'180px';el.style.height=type==='text'?'90px':'130px';el.style.color='#182033';el.style.fontSize='36px';el.style.fontFamily='Arial';if(type==='text'){el.textContent=text||'Başlığını buraya yaz';el.style.fontWeight='700'}if(type==='rect'){el.style.background='#6558f5';el.style.borderRadius='12px'}if(type==='circle'){el.style.background='#ffb85c';el.style.borderRadius='50%'}stage.appendChild(el);bind(el);select(el);refresh()}
+function bind(el){el.addEventListener('pointerdown',e=>{if(e.target!==el)return;select(el);let x=e.clientX,y=e.clientY,l=parseFloat(el.style.left)||0,t=parseFloat(el.style.top)||0;el.setPointerCapture(e.pointerId);function move(ev){el.style.left=(l+ev.clientX-x)+'px';el.style.top=(t+ev.clientY-y)+'px'}function up(){el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);sync()}el.addEventListener('pointermove',move);el.addEventListener('pointerup',up)});el.addEventListener('click',e=>{e.stopPropagation();select(el)})}
+function refresh(){empty.style.display=stage.querySelector('.node')?'none':'grid';layers.innerHTML='';[...stage.querySelectorAll('.node')].reverse().forEach((el,i)=>{let d=document.createElement('div');d.className='layer'+(el===selected?' active':'');d.textContent=(el.dataset.type==='image'?'Görsel':el.dataset.type==='text'?(el.textContent.slice(0,24)||'Metin'):'Şekil')+' '+(i+1);d.onclick=()=>select(el);layers.appendChild(d)})}
+function sync(){refresh();if(!selected)return;document.getElementById('content').value=selected.dataset.type==='text'?selected.textContent:'';document.getElementById('fontSize').value=parseInt(selected.style.fontSize)||36;document.getElementById('color').value=rgbHex(selected.style.color||'#182033');document.getElementById('width').value=parseInt(selected.style.width)||180;document.getElementById('height').value=parseInt(selected.style.height)||100;document.getElementById('font').value=selected.style.fontFamily||'Arial'}
+function rgbHex(c){if(c.startsWith('#'))return c;let m=c.match(/\d+/g);return m?'#'+m.slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join(''):'#182033'}
+document.getElementById('addText').onclick=()=>add('text');document.getElementById('addRect').onclick=()=>add('rect');document.getElementById('addCircle').onclick=()=>add('circle');
+document.getElementById('addImage').onclick=()=>document.getElementById('imageInput').click();
+document.getElementById('imageInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);snap();let el=document.createElement('div');el.className='node';el.dataset.type='image';el.style.left='220px';el.style.top='100px';el.style.width='300px';el.style.height='220px';let im=document.createElement('img');im.src=url;el.appendChild(im);stage.appendChild(el);bind(el);select(el)};
+document.getElementById('content').oninput=e=>{if(selected&&selected.dataset.type==='text')selected.textContent=e.target.value;refresh()};
+['fontSize','color','width','height','font'].forEach(id=>document.getElementById(id).oninput=e=>{if(!selected)return;let p={fontSize:'fontSize',color:'color',width:'width',height:'height',font:'fontFamily'}[id];selected.style[p]=id==='fontSize'?e.target.value+'px':id==='width'||id==='height'?e.target.value+'px':e.target.value});
+document.getElementById('delete').onclick=()=>{if(selected){snap();selected.remove();selected=null;sync()}};document.getElementById('duplicate').onclick=()=>{if(!selected)return;snap();let c=selected.cloneNode(true);c.style.left=(parseInt(c.style.left)+24)+'px';c.style.top=(parseInt(c.style.top)+24)+'px';stage.appendChild(c);bind(c);select(c)};
+document.getElementById('front').onclick=()=>{if(selected){snap();stage.appendChild(selected);refresh()}};document.getElementById('back').onclick=()=>{if(selected){snap();stage.insertBefore(selected,stage.querySelector('.node'));refresh()}};
+document.getElementById('undo').onclick=()=>{if(history.length){stage.innerHTML=history.pop();stage.querySelectorAll('.node').forEach(bind);selected=null;sync()}};
+stage.onclick=()=>select(null);
+document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>stage.style.background=b.dataset.bg);document.getElementById('bgColor').oninput=e=>stage.style.background=e.target.value;
+document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{let [w,h]=b.dataset.size.split(',');stage.style.width=w+'px';stage.style.height=h+'px';document.getElementById('dimensions').textContent=w+' × '+h+' px'});
+document.getElementById('template1').onclick=()=>{stage.innerHTML='';stage.style.background='#17213d';add('text','YENİ BİR FİKİR');selected.style.left='90px';selected.style.top='145px';selected.style.width='620px';selected.style.color='#ffffff';selected.style.fontSize='64px';add('text','Şimdi keşfet.');selected.style.left='95px';selected.style.top='235px';selected.style.color='#f8c66b';selected.style.fontSize='28px'};
+document.getElementById('template2').onclick=()=>{stage.innerHTML='';stage.style.background='#f3eaff';add('circle');selected.style.left='520px';selected.style.top='65px';selected.style.width='210px';selected.style.height='210px';add('text','BÜYÜK FİKİRLER');selected.style.left='55px';selected.style.top='135px';selected.style.width='620px';selected.style.fontSize='58px';selected.style.color='#39236b';add('text','Paylaşmaya hazır tasarımlar');selected.style.left='60px';selected.style.top='220px';selected.style.fontSize='24px'};
+document.getElementById('export').onclick=async()=>{if(!window.html2canvas){alert('Dışa aktarma kütüphanesi yüklenemedi.');return}select(null);let c=await html2canvas(stage,{scale:2});let a=document.createElement('a');a.download='zevora-tasarim.png';a.href=c.toDataURL('image/png');a.click()};
+document.getElementById('save').onclick=()=>{let data={width:stage.style.width,height:stage.style.height,background:stage.style.background,html:stage.innerHTML};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='zevora-proje.json';a.click()};
+refresh();
+</script></body></html>
