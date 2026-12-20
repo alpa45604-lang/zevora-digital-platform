@@ -1,13 +1,13 @@
 # ZEVORA — Lisans, hak sahibi ve yayın kaydı
 
-Son katalog kontrolü: 11 Aralık 2026.
+Son katalog kontrolü: 20 Aralık 2026.
 
 ## Gerçek ilerleme
 
 - **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 9 / 200
 - **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 9
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
-- Bu on üç kayıt katalogda yer alır; ancak hiçbirisi henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
+- Katalogda yer alan doğrulanmış kayıtların hiçbiri henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
 
 ---
 
@@ -384,3 +384,15 @@ Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. K
 - ZEVORA depolamasında barındırılan ve uçtan uca gerçek oynatma testi tamamlanan kayıt **0 / 9**. Hiçbir kaydın `playbackVerified` veya `hostedByZevora` alanı değiştirilmedi.
 - Canlı Worker adresi bu kontrolde web erişim aracıyla açılamadı; HTTP yanıtı, dağıtım sürümü ve canlı katalog görünümü doğrulanamadı. GitHub dosyaları erişilebilir. R2/Stream kimlik bilgileri ve bucket erişimi mevcut araçlarla doğrulanamadı; medya yüklenmedi.
 - Sonraki engeller: Cloudflare API tokenı ve hesap kimliği, R2 bucket erişimi, dosyaların R2'ye aktarılması ve gerçek cihaz oynatma testleri. HLS paketleme hattı da ayrıca gereklidir; mevcut Worker tasarımı Range destekli doğrudan medya akışıdır.
+
+
+## 20 Aralık 2026 — yeni lisans ve tam dosya araştırması
+
+- `main` dalındaki lisans envanteri yeniden okundu. Hedef sayımında kullanılan son doğrulanabilir toplam **9 / 200** olarak kaldı; bu çalışmada yeni kayıt eklenmedi.
+- Internet Archive'daki **Dead Man Drinking** (2008, 89 dk) tam uzun metrajlı film ve indirilebilir MP4 dosyaları içeriyor; ancak kayıt lisansı açıkça **CC BY-NC-ND 3.0**. Ticari kullanım yasak ve türev/uyarlama yasak olduğundan ZEVORA'nın reklam/gelir modeli ve altyazı/format uyarlaması koşullarıyla uyumsuz; eklenmedi. Kaynak: https://archive.org/details/DeadManDrinking
+- **Sintel** ve **Elephants Dream** için açık lisanslı doğrudan dosya kanıtları bulundu; ancak süreleri uzun metraj eşiğinin altında olan kısa animasyonlardır. 200 hedef sayısına dahil edilmediler. Kaynaklar: https://archive.org/details/satplus-sintel · https://archive.org/details/ElephantsDream · https://orange.blender.org/
+- **The Last Time I Saw Paris** ve benzeri arşiv kayıtlarında ABD kamu malı işaretleri bulunsa da Türkiye ve dünya çapında hak durumunu kanıtlayan yeterli bölgesel hak zinciri bulunmadığından eklenmedi.
+- Bu araştırmada bulunan diğer sonuçlar tam filmin kendisi yerine fragman/rushes, lisansı belirsiz eser veya üçüncü taraf müzik hakları ayrıştırılmamış yapımlardı; hiçbiri doğrulanmış sayıya eklenmedi.
+- Canlı Worker sayfası açıldı. 20 Aralık 2026 kontrolünde ana sayfa **7 lisansı doğrulanmış yapım · 0 oynatma testi tamam** mesajını gösteriyor; katalog alanında ise “Katalog hazırlanıyor” uyarısı ve kart bulunmaması gözlendi. Bu nedenle GitHub'daki envanter ile canlı görünüm eşleşmiyor; canlı dağıtımın katalog içeriğini yansıttığı doğrulanamadı. Kaynak: https://zevora-digital.alpa45604.workers.dev/
+- **ZEVORA oynatma:** R2/Stream'e yüklenmiş ve uçtan uca cihaz testi tamamlanmış kayıt sayısı **0**. Bu çalışmada Cloudflare hesap erişimi, R2 bucket erişimi veya medya yükleme yetkisi doğrulanmadı; dosya yüklenmedi ve HLS/MP4 oynatma testi yapılmadı.
+- **Sonuç:** yeni kayıt **0**; hedefe dahil doğrulanmış toplam **9 / 200**. Tür/dil dağılımı için katalog kayıt alanları esas alınmalıdır; Türkçe orijinal ve Türkçe dublaj doğrulanmış kayıt bulunmuyor. Hiçbir kayıt izlenebilir olarak işaretlenmedi.
