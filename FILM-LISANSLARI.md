@@ -1,11 +1,11 @@
 # ZEVORA — Lisans, hak sahibi ve yayın kaydı
 
-Son katalog kontrolü: 20 Aralık 2026.
+Son katalog kontrolü: 26 Aralık 2026.
 
 ## Gerçek ilerleme
 
-- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 9 / 200
-- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 9
+- **Lisansı ve yeniden dağıtım hakkı doğrulanmış uzun metraj/belgesel:** 10 / 200
+- **ZEVORA üzerinde uçtan uca oynatma testi tamamlanan:** 0 / 10
 - Kayıtlar 40 dakika ve üzerindeki uzun yapımlardan oluşur. Fragman, kısa film, bölüm ve aynı eserin farklı çözünürlükleri hedef sayısına eklenmez.
 - Katalogda yer alan doğrulanmış kayıtların hiçbiri henüz **izlenebilir** olarak işaretlenmemiştir. Harici dosya adresi bulunması, ZEVORA oynatmasının test edildiği anlamına gelmez.
 
