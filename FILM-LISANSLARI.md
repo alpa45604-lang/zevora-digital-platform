@@ -408,3 +408,14 @@ Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. K
 - Internet Archive'ın kendi yardım belgesi, yüklenen filmlerin hak durumunun değiştiğini ve yükleyicinin beyan ettiği CC lisansının her zaman arşiv tarafından garanti edilmediğini belirtiyor. Bu nedenle yalnızca arşivde bulunmak, tek başına yayın hakkı kanıtı kabul edilmedi: https://archivesupport.zendesk.com/hc/en-us/articles/360017808151-Movies-and-Videos-A-Basic-Guide .
 - Canlı Worker adresi bu denetimde web aracıyla açılamadı; HTTP durumu ve canlı katalog görünümü doğrulanamadı. GitHub'daki iki katalog dosyasının sabit sayacı düzeltildi ancak dağıtımın canlıya ulaştığı iddia edilmiyor.
 - **Bu çalışmada yeni kayıt: 0.** Doğrulanmış katalog toplamı **9 / 200**. ZEVORA depolamasına yüklenip uçtan uca oynatma testi tamamlanan kayıt **0 / 9**; hiçbir kayıt izlenebilir olarak işaretlenmedi. R2/Stream hesap ve bucket erişimi, dosya aktarımı ve HLS/MP4 canlı oynatma testi bu çalışmada doğrulanamadı.
+
+
+## 26 Aralık 2026 — Pendatang eklendi
+
+- **Yeni kayıt: Pendatang (2023)** — Malezya yapımı kurmaca uzun metraj; 98 dk 22 sn; Malayca özgün ses; Türkçe dublaj ve Türkçe altyazı doğrulanmadı. Tür: gerilim, dram, distopya/bilim kurgu.
+- **Hak/lisans kanıtı:** Kuman Pictures'ın resmî film sayfası yapımı ve yapımcıyı doğruluyor: https://www.kumanpictures.com/pendatang . Wikimedia Commons'taki tam film kaydı Kuman Pictures'ı kaynak/yazar olarak gösteriyor, CC BY 3.0 lisansını ve paylaşma/uyarlama izinlerini belirtiyor; 20 Nisan 2026 tarihli insan lisans incelemesi kaydedilmiş: https://commons.wikimedia.org/wiki/File:PENDATANG_(2023)_full_movie.webm . Lisans metni: https://creativecommons.org/licenses/by/3.0/ .
+- **Tam dosya:** Wikimedia Commons doğrudan WebM dosyası (4K, 4.65 GB): https://upload.wikimedia.org/wikipedia/commons/8/8f/PENDATANG_%282023%29_full_movie.webm . YouTube oynatıcısı/yönlendirmesi kullanılmıyor; ZEVORA oynatıcı kaynağı olarak yalnızca Commons dosya URL'si tanımlandı.
+- **Afiş:** Kuman Pictures kaynaklı ve CC BY 3.0 işaretli Commons görseli: https://commons.wikimedia.org/wiki/File:Pendatang.jpg .
+- **Oynatma durumu:** ZEVORA R2/Stream'e aktarılmadı; gerçek cihaz testi yapılmadı. `playbackVerified=false`, `hostedByZevora=false` olarak kaldı; izlenebilir sayılmıyor.
+- **Hedef sayımı:** Bu, katalogdaki 10. benzersiz uzun metraj/uzun belgesel kaydıdır; kısa film, fragman, bölüm veya alternatif çözünürlük sayılmadı.
+- **Canlı dağıtım:** Cloudflare erişimi ve canlı görünüm bu çalışmada doğrulanmadı; GitHub commit'i canlı dağıtım kanıtı değildir.
