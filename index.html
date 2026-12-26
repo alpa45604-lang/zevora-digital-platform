@@ -53,7 +53,7 @@ main{max-width:1480px}.intro{padding:90px 0 38px;position:relative}.intro:after{
 <div class="intro-note"><span>✦</span> Her eser için lisans ve kaynak şeffaflığı</div>
 </section>
 <section class="catalog-section">
-<div class="sectionhead"><div><div class="eyebrow">SEÇKİMİZ</div><h2>Keşfet<span class="section-dot">.</span></h2></div><span class="count" id="count">9 lisansı doğrulanmış yapım · 0 oynatma testi tamam</span></div>
+<div class="sectionhead"><div><div class="eyebrow">SEÇKİMİZ</div><h2>Keşfet<span class="section-dot">.</span></h2></div><span class="count" id="count">10 lisansı doğrulanmış yapım · 0 oynatma testi tamam</span></div>
 <div class="catalog-tools"><div class="catalog-label">KATALOĞU KEŞFET</div><label class="sort-label" for="sortSelect">Sırala <select id="sortSelect"><option value="featured">Öne çıkanlar</option><option value="newest">En yeni</option><option value="oldest">En eski</option><option value="az">A–Z</option></select></label></div>
 <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div><div class="empty" id="empty"><div class="symbol">✦</div><h3>Katalog hazırlanıyor</h3><p>Henüz bu kategoriye uygun doğrulanmış yapım bulunmuyor. Hakları belirsiz içerikleri ekleyip seni yanıltmayacağız.</p></div>
 </section>
@@ -421,7 +421,26 @@ const catalog = [
  rightsHolder:"Matt Lee / Rogue Trader Motion Picture Company",credit:"Orang-U: An Ape Goes To College (2017), yönetmen Matt Lee; © Rogue Trader Motion Picture Company; CC BY-SA 4.0.",
  sourceUrl:"https://orangumovie.com/",rightsUrl:"https://commons.wikimedia.org/wiki/File:Orang-U_--_An_Ape_Goes_To_College_(2017).ogv",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/"
 },
-
+,
+{
+ id:"pendatang-2023",kind:"film",title:"Pendatang",year:2023,runtime:"98 dk 22 sn",runtimeMinutes:98.37,language:"Malayca",
+ dub:"Türkçe dublaj yok; özgün dil Malayca.",subtitles:"İngilizce, Malayca, Basitleştirilmiş/ Geleneksel Çince, Tamilce, Endonezce, Japonca ve İspanyolca altyazı bilgisi kaynak kaydında mevcut; Türkçe altyazı doğrulanmadı.",
+ genres:["Gerilim","Dram","Bilim Kurgu","Distopya"],
+ synopsis:"Irkların bir arada yaşamasının yasaklandığı distopik Malezya'da, yeni evlerine taşınan Çinli bir aile evde saklanan Malay bir kız çocuğu bulur. Aile, onu tehlikeye atmakla güvenli yere kaçırmaya çalışmak arasında zor bir seçim yapmak zorunda kalır.",
+ poster:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Pendatang.jpg",
+ posterSource:"https://commons.wikimedia.org/wiki/File:Pendatang.jpg",
+ posterLicense:"CC BY 3.0 · Kuman Pictures tarafından yayımlanan afiş",
+ sources:[{label:"WebM · Wikimedia Commons tam film dosyası (4K)",url:"https://upload.wikimedia.org/wikipedia/commons/8/8f/PENDATANG_%282023%29_full_movie.webm",type:"video/webm"}],
+ playbackSource:"https://upload.wikimedia.org/wikipedia/commons/8/8f/PENDATANG_%282023%29_full_movie.webm",
+ playbackStatus:"Wikimedia Commons tam dosya kaydı ve CC BY 3.0 lisansı mevcut; ZEVORA R2/Stream aktarımı ve gerçek cihaz oynatma testi yapılmadı. İzlenebilir değil.",
+ playbackVerified:false,hostedByZevora:false,rightsVerified:true,countsTowardTarget:true,
+ license:"Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+ licenseEvidence:"Wikimedia Commons tam film dosyası Kuman Pictures kaynaklı olarak tanımlıyor, 1 saat 38 dakika 22 saniye süreyi ve CC BY 3.0 lisansının paylaşma/uyarlama iznini gösteriyor. Dosya, 20 Nisan 2026 tarihinde lisans incelemesinden geçmiş ve Commons'ın 21 Aralık 2026 medya seçkisinde yer almış. Kuman Pictures resmî film sayfası yapımı, yapım şirketini, yönetmeni Ken Kin'i, senaristi Lim Boon Siang'ı ve 21 Aralık 2023 yayın tarihini doğruluyor.",
+ rightsHolder:"Kuman Pictures (Sunstrong Entertainment ve Tapir Films iş birliğiyle)",credit:"Pendatang (2023), Kuman Pictures; yönetmen Ken Kin; CC BY 3.0. Kaynak ve lisans bağlantısı korunmalı.",
+ sourceUrl:"https://www.kumanpictures.com/pendatang",
+ rightsUrl:"https://commons.wikimedia.org/wiki/File:PENDATANG_(2023)_full_movie.webm",
+ licenseUrl:"https://creativecommons.org/licenses/by/3.0/"
+}
 ];
 const search=document.getElementById('search'),empty=document.getElementById('empty'),count=document.getElementById('count');
 let activeKind='all';
