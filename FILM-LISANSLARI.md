@@ -414,7 +414,7 @@ Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. K
 
 - **Yeni kayıt: Pendatang (2023)** — Malezya yapımı kurmaca uzun metraj; 98 dk 22 sn; Malayca özgün ses; Türkçe dublaj ve Türkçe altyazı doğrulanmadı. Tür: gerilim, dram, distopya/bilim kurgu.
 - **Hak/lisans kanıtı:** Kuman Pictures'ın resmî film sayfası yapımı ve yapımcıyı doğruluyor: https://www.kumanpictures.com/pendatang . Wikimedia Commons'taki tam film kaydı Kuman Pictures'ı kaynak/yazar olarak gösteriyor, CC BY 3.0 lisansını ve paylaşma/uyarlama izinlerini belirtiyor; 20 Nisan 2026 tarihli insan lisans incelemesi kaydedilmiş: https://commons.wikimedia.org/wiki/File:PENDATANG_(2023)_full_movie.webm . Lisans metni: https://creativecommons.org/licenses/by/3.0/ .
-- **Tam dosya:** Wikimedia Commons doğrudan WebM dosyası (4K, 4.65 GB): https://upload.wikimedia.org/wikipedia/commons/8/8f/PENDATANG_%282023%29_full_movie.webm . YouTube oynatıcısı/yönlendirmesi kullanılmıyor; ZEVORA oynatıcı kaynağı olarak yalnızca Commons dosya URL'si tanımlandı.
+- **Tam dosya:** Wikimedia Commons doğrudan WebM dosyası (4K, 4.65 GB): https://upload.wikimedia.org/wikipedia/commons/6/62/PENDATANG_%282023%29_full_movie.webm . YouTube oynatıcısı/yönlendirmesi kullanılmıyor; ZEVORA oynatıcı kaynağı olarak yalnızca Commons dosya URL'si tanımlandı.
 - **Afiş:** Kuman Pictures kaynaklı ve CC BY 3.0 işaretli Commons görseli: https://commons.wikimedia.org/wiki/File:Pendatang.jpg .
 - **Oynatma durumu:** ZEVORA R2/Stream'e aktarılmadı; gerçek cihaz testi yapılmadı. `playbackVerified=false`, `hostedByZevora=false` olarak kaldı; izlenebilir sayılmıyor.
 - **Hedef sayımı:** Bu, katalogdaki 10. benzersiz uzun metraj/uzun belgesel kaydıdır; kısa film, fragman, bölüm veya alternatif çözünürlük sayılmadı.
