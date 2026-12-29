@@ -419,3 +419,16 @@ Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. K
 - **Oynatma durumu:** ZEVORA R2/Stream'e aktarılmadı; gerçek cihaz testi yapılmadı. `playbackVerified=false`, `hostedByZevora=false` olarak kaldı; izlenebilir sayılmıyor.
 - **Hedef sayımı:** Bu, katalogdaki 10. benzersiz uzun metraj/uzun belgesel kaydıdır; kısa film, fragman, bölüm veya alternatif çözünürlük sayılmadı.
 - **Canlı dağıtım:** Cloudflare erişimi ve canlı görünüm bu çalışmada doğrulanmadı; GitHub commit'i canlı dağıtım kanıtı değildir.
+
+
+## 29 Aralık 2026 — Jalachhayam eklendi
+
+- **Yeni kayıt: Jalachhayam (2010)** — Hindistan yapımı Malayalam dilinde deneysel kurmaca uzun metraj; 91 dakika 16 saniye. Yönetmen, yapımcı ve telif sahibi: Sathish Kalathil. Türkçe dublaj ve Türkçe altyazı doğrulanmadı.
+- **Türkçe açıklama:** Tamamı Nokia N95 cep telefonu kamerasıyla çekilmiş deneysel uzun metraj; Hindistan'da cep telefonuyla çekilen ilk kurmaca uzun metraj olarak tanımlanıyor.
+- **Hak/lisans kanıtı:** Wikimedia Commons dosya sayfasında telif sahibinin CC BY-SA 4.0 beyanı yer alıyor. Wikimedia VRT, hak sahibinin e-posta iznini inceleyip onaylamış; arşiv kaydı #2024101410013708. Lisans metni: https://creativecommons.org/licenses/by-sa/4.0/ . Dosya kaydı: https://commons.wikimedia.org/wiki/File:Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg .
+- **Tam dosya:** 1.42 GB MPEG; https://upload.wikimedia.org/wikipedia/commons/f/fe/Jalachhayam%2C_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg . YouTube oynatıcısı veya yönlendirmesi kullanılmıyor.
+- **Afiş/önizleme:** Aynı Commons dosyasının önizleme karesi; dosya lisansıyla CC BY-SA 4.0.
+- **Oynatma durumu:** Kaynak dosyası Commons üzerinde bulunuyor; ZEVORA R2/Stream'e aktarılmadı. Worker oynatıcısının kabul ettiği MP4/WebM/OGG/HLS biçimleri arasında MPEG bulunmadığından dosya doğrudan ZEVORA oynatıcısında oynatılabilir sayılmıyor. playbackVerified=false, hostedByZevora=false.
+- **Hedef sayımı:** 29 Aralık 2026 öncesi katalogda 10 benzersiz uzun yapım kaydı vardı. Bu kayıtla toplam **11 / 200** oldu. Aynı eserin başka çözünürlüğü, kısa film, fragman veya bölüm eklenmedi.
+- **Canlı yayın:** Canlı Worker adresi bu çalışmada erişilemedi. GitHub güncellemesi dağıtım kanıtı değildir. Cloudflare R2/Stream erişimi, dosya aktarımı, gerekirse MPEG→MP4/WebM dönüştürme ve gerçek cihaz testi bekliyor.
+- **Bu çalışmada yeni kayıt: 1.** ZEVORA'da barındırılıp uçtan uca oynatması doğrulanan kayıt sayısı değişmedi: **0**.
