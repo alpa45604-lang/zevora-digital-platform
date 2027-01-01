@@ -432,3 +432,13 @@ Mevcut katalogla kimlik karşılaştırması yapıldı; iki yeni eser eklendi. K
 - **Hedef sayımı:** 29 Aralık 2026 öncesi katalogda 10 benzersiz uzun yapım kaydı vardı. Bu kayıtla toplam **11 / 200** oldu. Aynı eserin başka çözünürlüğü, kısa film, fragman veya bölüm eklenmedi.
 - **Canlı yayın:** Canlı Worker adresi bu çalışmada erişilemedi. GitHub güncellemesi dağıtım kanıtı değildir. Cloudflare R2/Stream erişimi, dosya aktarımı, gerekirse MPEG→MP4/WebM dönüştürme ve gerçek cihaz testi bekliyor.
 - **Bu çalışmada yeni kayıt: 1.** ZEVORA'da barındırılıp uçtan uca oynatması doğrulanan kayıt sayısı değişmedi: **0**.
+
+
+## 1 Ocak 2027 — katalog ve kaynak denetimi
+- **Araştırma sonucu:** Bu çalışmada yeni ve mükerrer olmayan uzun metrajlı film/belgesel eklenmedi. Mevcut 11 kayıt: paywall-2018, dominion-2018, mage-porob-2019, panopticon-2012, valkaama-2010, la-rebelion-estudiantes-2014, assad-rostom-2022, marginalized-aadhaar-2021, orang-u-2017, pendatang-2023, jalachhayam-2010.
+- **Tekrar kontrolü:** Jalachhayam (2010) ve Pendatang (2023) önceki katalogda mevcut; tekrar eklenmedi. Commons'taki *Trouble the Movie* arama sonucu yalnızca afiş görseline ait CC BY 4.0 lisansını gösteriyor; filmin kendisinin yeniden dağıtım iznini kanıtlamıyor. *Attention Collectors – Wikimedia Commons Needs You!* CC0 video dosyasıdır ancak film/belgesel değil, tanıtım videosudur; 200 hedefine alınmadı.
+- **Canlı site denetimi:** 1 Ocak 2027 tarihinde canlı Worker sayfası HTTP üzerinden açıldı. Görünen sayaç hâlâ 7 lisanslı yapım ve katalog kart alanı boş; GitHub'daki 11 kayıt canlıya yansımamış.
+- **GitHub arayüz düzeltmesi:** Ana katalog sayacı 10'dan 11'e düzeltildi. Oynatma testi sayısı 0 olarak bırakıldı.
+- **Oynatma/altyapı:** Hiçbir yeni medya dosyası ZEVORA'ya aktarılmadı; R2/Stream erişimi veya yeni dağıtım başarı kanıtı elde edilmedi. Mevcut 11 kaydın ZEVORA'da oynatması doğrulanmış sayısı 0.
+- **Hedef:** 11 / 200 uzun metrajlı film ve belgesel. Bu çalışmada yeni eklenen: 0.
+- **Kaynak taraması:** Wikimedia Commons dosya kayıtları: https://commons.wikimedia.org/wiki/File:PENDATANG_(2023)_full_movie.webm ; https://commons.wikimedia.org/wiki/File:Jalachhayam,_the_first_Indian_feature_film_in_Malayalam_shot_on_Camera_Phone-2010.mpg ; aday kontrolü: https://commons.wikimedia.org/wiki/File:Movie_TIFF.jpg ; https://commons.wikimedia.org/wiki/File:Attention_Collectors_-_Wikimedia_Commons_Needs_You!.webm .
